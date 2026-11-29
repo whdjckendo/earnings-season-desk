@@ -782,6 +782,45 @@ body.scn-on .content{padding-bottom:120px}
 .dg tbody tr[data-open]:focus-visible{outline:2px solid var(--colorStrokeFocus2);outline-offset:-2px}
 .drawer{visibility:hidden}.drawer.open{visibility:visible}
 .toast-undo{margin-left:8px;align-self:center}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;height:40px;padding:0 16px;border-radius:var(--borderRadiusMedium);border:0;background:var(--colorBrandBackground);color:#fff;font:inherit;font-weight:var(--fontWeightSemibold);cursor:pointer}
+.skip:focus{top:12px}
+main.content:focus{outline:none}
+h1.subtitle2,h2.subtitle2,h2{margin:0;font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase400);font-weight:var(--fontWeightSemibold)}
+.rowlink{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:var(--fontWeightSemibold);color:inherit;text-align:left;cursor:pointer;min-height:24px}
+.rowlink:hover{text-decoration:underline}
+.search:focus-within{border-bottom:2px solid var(--colorCompoundBrandStroke);padding-bottom:0;box-shadow:0 0 0 2px var(--colorStrokeFocus2)}
+.link{min-height:24px;display:inline-flex;align-items:center;gap:4px}
+.cal button.day{border-top:0;border-left:0;font:inherit;color:inherit;text-align:left;width:100%;align-items:stretch}
+.cal button.day:disabled{cursor:default}
+.cal button.day[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--colorCompoundBrandStroke)}
+.toast-x{flex:none}
+.menu-btn{display:none}
+.nav-scn{display:none!important}
+@media (max-width:1000px){
+  .app{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .nav{position:fixed;top:0;bottom:0;left:0;width:280px;z-index:46;transform:translateX(-100%);visibility:hidden;transition:transform var(--durationNormal) var(--curveDecelerateMid),visibility 0s linear var(--durationNormal)}
+  body.nav-open .nav{transform:none;visibility:visible;box-shadow:var(--shadow64);transition-delay:0s}
+  .menu-btn{display:inline-flex}
+  .header{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 16px;gap:8px}
+  #greet{font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase500)}
+  .search{order:9;width:100%}
+  .content{padding:16px 16px 120px}
+  .content .grid{grid-template-columns:minmax(0,1fr)!important}
+  .content .card .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .scn-pill{display:none!important}
+  .nav-scn{display:flex!important}
+  .page-h{flex-wrap:wrap;align-items:flex-start}
+  .card{overflow-x:auto}
+  .cal{min-width:620px}
+  .scn{left:16px;right:16px;width:auto;transform:none;flex-wrap:wrap;gap:10px}
+  .scn-txt{flex-basis:100%;order:3}
+  .drawer{width:min(380px,100vw)}
+  .reminder,.notif-pop{width:auto;left:16px;right:16px}
+  .toast-host{left:16px;right:16px}.toast{min-width:0;max-width:none}
+  .kv,.row{flex-wrap:wrap}
+}
+@media (max-width:1000px) and (prefers-reduced-motion:reduce){.nav{transition:none}}
 .chart-lbl{font-size:11px;fill:var(--colorNeutralForeground3);font-family:var(--fontFamilyBase)}
 .hidden{display:none!important}
 .row{display:flex;align-items:center;gap:8px}
@@ -792,6 +831,7 @@ body.scn-on .content{padding-bottom:120px}
 </style>
 </head>
 <body>
+<button class="skip" id="skipBtn">Skip to main content</button>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="i-home" viewBox="0 0 20 20"><path d="M9 2.39a1.5 1.5 0 0 1 2 0l5.5 4.94c.32.28.5.69.5 1.12v7.05c0 .83-.67 1.5-1.5 1.5H13a1.5 1.5 0 0 1-1.5-1.5V12a.5.5 0 0 0-.5-.5H9a.5.5 0 0 0-.5.5v3.5c0 .83-.67 1.5-1.5 1.5H4.5A1.5 1.5 0 0 1 3 15.5V8.45c0-.43.18-.84.5-1.12zm1.33.74a.5.5 0 0 0-.66 0l-5.5 4.94a.5.5 0 0 0-.17.38v7.05c0 .28.22.5.5.5H7a.5.5 0 0 0 .5-.5V12c0-.83.67-1.5 1.5-1.5h2c.83 0 1.5.67 1.5 1.5v3.5c0 .28.22.5.5.5h2.5a.5.5 0 0 0 .5-.5V8.45a.5.5 0 0 0-.17-.38z"/></symbol>
 <symbol id="i-grid_dots" viewBox="0 0 20 20"><path d="M4.25 14.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M4.25 8.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M4.25 3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M10 3a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 10 3m5.75 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5"/></symbol>
@@ -865,21 +905,22 @@ body.scn-on .content{padding-bottom:120px}
 
 <div class="app">
   <!-- ================= NAV ================= -->
-  <nav class="nav" aria-label="Primary">
-    <div class="brand"><button class="btn subtle icon" aria-label="Collapse navigation" style="margin-left:-6px"><svg class="ic"><use href="#i-navigation"/></svg></button>
+  <nav class="nav" id="primaryNav" aria-label="Primary">
+    <div class="brand"><button class="btn subtle icon" id="navClose" aria-label="Collapse navigation" style="margin-left:-6px"><svg class="ic"><use href="#i-navigation"/></svg></button>
       <div class="brand-mark" style="background:none"><svg viewBox="0 0 31 31" width="28" height="28" aria-hidden="true"><g fill="#1E52F3"><circle cx="4.6" cy="12.2" r="4.6"/><circle cx="12" cy="19.4" r="4.6"/><circle cx="19.6" cy="26" r="4.6"/></g><g stroke="#1E52F3" stroke-width="1.1" stroke-linecap="round"><line x1="8.4" y1="7.6" x2="15.4" y2="0.6"/><line x1="16.4" y1="14.6" x2="23.4" y2="7.6"/><line x1="23.4" y1="21.6" x2="30.4" y2="14.6"/></g></svg></div>
       <div class="col"><span class="body1s">Earnings Season Desk</span></div>
     </div>
     <button class="role-switch" id="roleSwitch" aria-haspopup="menu">
-      <span class="avatar sm" id="roleAv">SA</span>
+      <span class="avatar sm" id="roleAv" aria-hidden="true">SA</span>
       <span class="col" style="flex:1;min-width:0"><span class="caption1 muted">Viewing as</span><span class="caption1s" id="roleName">Samay · Analyst</span></span>
       <svg class="ic s16 muted"><use href="#i-chevron_down"/></svg>
     </button>
     <div id="navItems"></div>
+    <button class="nav-item nav-scn" id="scnPill2"><svg class="ic"><use href="#i-board"/></svg><span>Scenario walkthrough</span></button>
     <div class="nav-section">Team today</div>
     <div id="teamList"></div>
     <div class="nav-foot">
-      <span class="avatar" id="meAv">SA</span>
+      <span class="avatar" id="meAv" aria-hidden="true">SA</span>
       <div class="col" style="flex:1"><span class="body1s" id="meName">Samay</span><span class="caption1 muted" id="meRole">Analyst</span></div>
       <button class="btn subtle icon" aria-label="Settings" data-na><svg class="ic"><use href="#i-settings"/></svg></button>
     </div>
@@ -888,6 +929,7 @@ body.scn-on .content{padding-bottom:120px}
   <!-- ================= MAIN ================= -->
   <div class="main">
     <header class="header">
+      <button class="btn subtle icon menu-btn" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><svg class="ic"><use href="#i-navigation"/></svg></button>
       <div class="col" id="greetBlock"><span class="title2" id="greet">Good morning, Samay.</span><span class="caption1 muted num" data-clock>Tuesday, 28 April 2026 · 07:57:15 IST</span></div>
       <div class="spacer"></div>
       <label class="search" style="position:relative"><svg class="ic s16"><use href="#i-search"/></svg><input id="searchIn" placeholder="Search" aria-label="Search companies" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPop"><div class="search-pop hidden" id="searchPop" role="listbox"></div></label>
@@ -898,14 +940,14 @@ body.scn-on .content{padding-bottom:120px}
       <button class="btn" id="aiBtn"><svg class="ic" style="color:var(--aiTeal)"><use href="#i-brain"/></svg>monAI</button>
       <button class="btn subtle icon" aria-label="Notifications, 4 new" id="bellBtn" style="position:relative"><svg class="ic"><use href="#i-alert"/></svg><span class="bdot" id="bellDot">4</span></button>
     </header>
-    <main class="content" id="view"></main>
+    <main class="content" id="view" tabindex="-1" aria-label="Main content"></main>
   </div>
 </div>
 
 <!-- AI drawer -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="monAI">
-  <div class="drawer-h"><svg class="ic s24" style="color:var(--aiTeal)"><use href="#i-brain24"/></svg><span class="subtitle2" style="flex:1">monAI</span><button class="btn subtle icon" id="drawerClose" aria-label="Close"><svg class="ic"><use href="#i-dismiss"/></svg></button></div>
+  <div class="drawer-h"><svg class="ic s24" style="color:var(--aiTeal)"><use href="#i-brain24"/></svg><h2 class="subtitle2" style="flex:1">monAI</h2><button class="btn subtle icon" id="drawerClose" aria-label="Close"><svg class="ic"><use href="#i-dismiss"/></svg></button></div>
   <div class="drawer-b" id="drawerBody"></div>
   <div style="padding:12px 20px 16px;border-top:1px solid var(--colorNeutralStroke2)" id="drawerFoot"></div>
 </aside>
@@ -914,7 +956,7 @@ body.scn-on .content{padding-bottom:120px}
     <span class="rem-ico"><svg class="ic s24"><use href="#i-brain24"/></svg></span>
     <div class="col" style="flex:1;min-width:0">
       <span class="caption1 muted">monAI reminder · earnings call</span>
-      <span class="subtitle2" id="remT">Contoso Pharma call at 08:00</span>
+      <h2 class="subtitle2" id="remT">Contoso Pharma call at 08:00</h2>
       <span class="caption1 muted2" id="remB">Starts in <b class="num" id="remIn">3 min</b>. I'll transcribe it and flag any change to guidance.</span>
     </div>
     <button class="btn subtle icon xs" id="remX" aria-label="Dismiss reminder"><svg class="ic s16"><use href="#i-dismiss"/></svg></button>
@@ -927,7 +969,7 @@ body.scn-on .content{padding-bottom:120px}
 <div class="notif-pop hidden" id="notifPop" role="dialog" aria-label="Notifications"></div>
 <div class="scn hidden" id="scn" role="region" aria-label="Scenario walkthrough"></div>
 <button class="scn-pill hidden" id="scnPill">Scenario</button>
-<div class="toast-host" id="toasts"></div>
+<div class="toast-host" id="toasts" aria-live="polite" aria-relevant="additions"></div>
 
 <script>
 /* ================= DATA ================= */
@@ -1009,17 +1051,23 @@ const S={noteFilter:'all',notes:[
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
 const ic=(n,cls='')=>`<svg class="ic ${cls}"><use href="#${n.startsWith('f-')?n:'i-'+n}"/></svg>`;
-const av=(k,size='sm',pres=true)=>{const p=PEOPLE[k];return `<span class="avatar ${size} ${p.c}" title="${p.n}">${p.i}${pres?presence(p.p):''}</span>`};
+const av=(k,size='sm',pres=true)=>{const p=PEOPLE[k];return pres?`<span class="avatar ${size} ${p.c}" role="img" aria-label="${p.n}, ${p.p==='ooo'?'out of office':'available'}" title="${p.n}">${p.i}${presence(p.p)}</span>`:`<span class="avatar ${size} ${p.c}" aria-hidden="true">${p.i}</span>`};
 const fmt=(v,m)=>v==null?'—':(m.u||'')+v.toFixed(m.d)+(m.sf||'');
 const pct=(a,b)=>b?((a-b)/Math.abs(b))*100:0;
 const presence=p=>`<span class="presence ${p}" title="${p==='ooo'?'Out of office':'Available'}"><svg><use href="#${p==='ooo'?'p-oof':'p-available'}"/></svg></span>`;
 const flagBadge=f=>({surprise:`<span class="badge b-surprise">${ic('f-warning20')}Surprise</span>`,miss:`<span class="badge b-miss">${ic('arrow_trending_down')}Miss</span>`,beat:`<span class="badge b-beat">${ic('arrow_trending')}Beat</span>`,inline:`<span class="badge b-inline">In line</span>`,pending:`<span class="badge b-pending">${ic('clock')}Awaiting report</span>`}[f]);
 const prioBadge=p=>p==='surprise'?`<span class="badge b-solid-warn">Urgent</span>`:p==='important'?`<span class="badge b-solid-important">Important</span>`:`<span class="muted caption1">—</span>`;
 const verdictTxt=v=>({todo:`<span class="st no">${ic('circle_hint')}Needs verdict</span>`,review:`<span class="st ai">${ic('f-circle_half')}In review</span>`,verified:`<span class="st ok">${ic('f-checkmark_circle')}Confirmed</span>`,confirmed:`<span class="st ok">${ic('f-checkmark_circle')}Confirmed</span>`}[v]);
-function toast(title,body,kind='ok',undo){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+function toast(title,body,kind='ok',undo){const el=document.createElement('div');el.className='toast';
   el.innerHTML=`<span style="color:${kind==='ok'?'var(--colorStatusSuccessForeground1)':'var(--colorBrandForeground1)'}">${ic(kind==='ok'?'f-checkmark_circle':'info')}</span><div class="col" style="flex:1"><span class="body1s">${title}</span>${body?`<span class="caption1 muted2">${body}</span>`:''}</div>${undo?'<button class="btn sm toast-undo">Undo</button>':''}`;
+  el.insertAdjacentHTML('beforeend','<button class="btn subtle icon xs toast-x" aria-label="Dismiss message"><svg class="ic s16"><use href="#i-dismiss"/></svg></button>');
   if(undo)el.querySelector('.toast-undo').onclick=ev=>{ev.stopPropagation();undo();el.remove()};
-  $('#toasts').appendChild(el);setTimeout(()=>el.remove(),undo?8000:3800)}
+  el.querySelector('.toast-x').onclick=ev=>{ev.stopPropagation();el.remove()};
+  $('#toasts').appendChild(el);
+  // Undo messages stay until dismissed; others close after 5s, paused while hovered or focused.
+  if(!undo){let tm;const go=()=>{tm=setTimeout(()=>el.remove(),5000)},stop=()=>clearTimeout(tm);go();
+    el.addEventListener('mouseenter',stop);el.addEventListener('mouseleave',go);el.addEventListener('focusin',stop);el.addEventListener('focusout',go)}
+  else{const host=$('#toasts'),undos=host.querySelectorAll('.toast-undo');if(undos.length>3)undos[0].closest('.toast').remove()}}
 const NA=()=>toast('Not in this prototype','This control is shown for the flow; it isn’t wired up here.','info');
 function nowStr(){const t=7*3600+57*60+15+(5565-S.secs);const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 function logIt(a,w='You'){S.log.unshift({t:nowStr(),w,a})}
@@ -1051,32 +1099,32 @@ function vHome(){
   const cnt=f=>m.filter(c=>c.flag===f).length;
   const prio=m.filter(c=>c.prio);
   const calls=[...m].sort((a,b)=>a.call.localeCompare(b.call));
-  return `
+  return `<h1 class="sr-only">Home</h1>
   <div class="grid" style="grid-template-columns:1.1fr 1fr 1.3fr">
-    <div class="card"><div class="card-h"><span class="subtitle2">Your desk</span></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Your desk</h2></div>
       <div class="row" style="gap:32px"><div class="kpi"><span class="v num">${m.length}</span><span class="muted2">Companies allotted</span></div>
       <div class="kpi"><span class="v num">${rep}</span><span class="muted2">Reports released</span></div></div>
       <div class="divider"></div><span class="caption1 muted">Allotted by Rashmi · yesterday 17:40</span></div>
-    <div class="card"><div class="card-h"><span class="subtitle2">Verification</span></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Verification</h2></div>
       <div class="row" style="gap:32px"><div class="kpi"><span class="v num" style="color:var(--colorStatusSuccessForeground1)">${ver}</span><span class="muted2">Verified</span></div>
       <div class="kpi"><span class="v num" style="color:var(--colorStatusDangerForeground1)">${rep-ver}</span><span class="muted2">Unverified</span></div></div>
       <div class="divider"></div><div class="pbar ok"><i style="width:${rep?ver/rep*100:0}%"></i></div><span class="caption1 muted" style="margin-top:6px;display:block">${ver} of ${rep} released reports verified</span></div>
-    <div class="card"><div class="card-h"><span class="subtitle2">monAI's stats</span><span class="spacer"></span><span class="caption1 muted">vs house estimate</span></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">monAI's stats</h2><span class="spacer"></span><span class="caption1 muted">vs house estimate</span></div>
       <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">
        ${[['surprise','Surprises','var(--colorStatusWarningForeground3)'],['beat','Beats','var(--colorStatusSuccessForeground1)'],['miss','Misses','var(--colorStatusDangerForeground1)'],['inline','In line','var(--colorNeutralForeground2)']].map(([f,l,c])=>`<div class="kpi"><span class="v num" style="color:${c}">${cnt(f)}</span><span class="muted2">${l}</span></div>`).join('')}
       </div></div>
   </div>
 
   <div class="grid" style="grid-template-columns:1fr;margin-top:16px">
-    <div class="card card-logo" data-nav="dash" role="link" tabindex="0" aria-label="Open my coverage">
-      <div class="card-h"><span class="subtitle2">Priorities from Rashmi</span><span class="badge b-onlogo">${prio.length}</span><span class="spacer"></span><button class="btn subtle sm" data-nav="dash">Open coverage ${ic('chevron_right','s16')}</button></div>
-      <table class="dg"><thead><tr><th>Company</th><th>Priority</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th class="r">House est.</th><th class="r">Actual</th><th>Status</th><th></th></tr></thead><tbody>
-      ${prio.map(c=>`<tr class="priority ${c.prio==='important'?'imp':''}"><td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}</span></div></td><td>${prioBadge(c.prio)}</td><td>${flagBadge(c.flag)}</td><td class="r num">${fmt(c.m.eps[0],METRICS[1])}</td><td class="r num">${fmt(c.m.eps[2],METRICS[1])}</td><td>${verdictTxt(c.verdict)}</td><td class="r"><button class="btn sm" data-open="${c.t}">Verify sources</button></td></tr>`).join('')}
+    <div class="card card-logo" data-nav="dash">
+      <div class="card-h"><h2 class="subtitle2">Priorities from Rashmi</h2><span class="badge b-onlogo">${prio.length}</span><span class="spacer"></span><button class="btn subtle sm" data-nav="dash">Open coverage ${ic('chevron_right','s16')}</button></div>
+      <table class="dg"><thead><tr><th>Company</th><th>Priority</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th class="r">House est.</th><th class="r">Actual</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+      ${prio.map(c=>`<tr class="priority ${c.prio==='important'?'imp':''}"><td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t}</span></div></td><td>${prioBadge(c.prio)}</td><td>${flagBadge(c.flag)}</td><td class="r num">${fmt(c.m.eps[0],METRICS[1])}</td><td class="r num">${fmt(c.m.eps[2],METRICS[1])}</td><td>${verdictTxt(c.verdict)}</td><td class="r"><button class="btn sm" data-open="${c.t}">Verify sources</button></td></tr>`).join('')}
       </tbody></table>
     </div>
   </div>
 
-  <div class="card" style="margin-top:16px"><div class="card-h"><span class="subtitle2">Activity on your companies</span><span class="spacer"></span><span class="caption1 muted">Visible to the whole desk</span></div>
+  <div class="card" style="margin-top:16px"><div class="card-h"><h2 class="subtitle2">Activity on your companies</h2><span class="spacer"></span><span class="caption1 muted">Visible to the whole desk</span></div>
    ${S.log.slice(0,5).map(l=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--colorNeutralStroke2)"><span class="num caption1 muted" style="width:48px">${l.t}</span><span class="body1s">${l.w}</span><span class="muted2">${l.a}</span></div>`).join('')}
   </div>`;
 }
@@ -1090,14 +1138,14 @@ function covTable(list,lead){
      return `<td class="r num"><div class="ov"><span class="body1s">${fmt(v[2],mm)}</span><small class="${d>=0?'delta-pos':'delta-neg'}" title="vs house estimate">${(d>=0?'+':'')+d.toFixed(1)}%</small></div></td>`};
    return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th>Lead priority</th><th class="r">Guidance</th><th class="r">EPS</th><th class="r">Income</th><th class="r">GAAP</th><th>Earnings call</th><th>Verdict</th></tr></thead><tbody>
    ${list.map(c=>{const done=c.call<'07:57',now=c.call==='08:00';return `<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''}" data-open="${c.t}">${lead?`<td>${av(c.owner)}</td>`:''}
-    <td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td><td>${flagBadge(c.flag)}</td><td>${prioBadge(c.prio)}</td>
+    <td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td><td>${flagBadge(c.flag)}</td><td>${prioBadge(c.prio)}</td>
     ${cell(c,'guide')}${cell(c,'eps')}${cell(c,'rev')}${cell(c,'gaap')}
     <td>${done?`<span class="st ok">${ic('f-checkmark_circle')}Attended</span>`:now?`<span class="st ai">${ic('f-circle_half')}${c.call} · live</span>`:`<span class="st no">${ic('clock')}${c.call}</span>`}</td>
     <td>${c.flag==='pending'?'<span class="muted">—</span>':verdictTxt(c.verdict)}</td></tr>`}).join('')}</tbody></table>`;
   }
   if(S.metric==='call'){
-    return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th>Report out</th><th>Call</th><th>Status</th><th>AI tone read</th><th></th></tr></thead><tbody>
-    ${list.map(c=>{const done=c.call<'07:57',now=c.call==='08:00';return `<tr data-open="${c.t}">${lead?`<td>${av(c.owner)}</td>`:''}<td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}</span></div></td><td class="num">${c.rel}</td><td class="num">${c.call}</td>
+    return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th>Report out</th><th>Call</th><th>Status</th><th>AI tone read</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+    ${list.map(c=>{const done=c.call<'07:57',now=c.call==='08:00';return `<tr data-open="${c.t}">${lead?`<td>${av(c.owner)}</td>`:''}<td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t}</span></div></td><td class="num">${c.rel}</td><td class="num">${c.call}</td>
      <td>${done?`<span class="st ok">${ic('f-checkmark_circle')}Attended</span>`:now?`<span class="st ai">${ic('f-circle_half')}In progress</span>`:`<span class="st no">${ic('clock')}Scheduled</span>`}</td>
      <td class="muted2">${done?(c.flag==='miss'?'Cautious · guidance cut':'Confident'):'—'}</td><td class="r">${now?`<button class="btn primary sm">Join</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
   }
@@ -1105,7 +1153,7 @@ function covTable(list,lead){
   ${list.map(c=>{const v=c.m[S.metric]||c.m.eps;const d=v[2]==null?null:pct(v[2],v[0]);
    return `<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''} ${S.co===c.t&&!lead?'sel':''}" data-open="${c.t}">
    ${lead?`<td>${av(c.owner)}</td>`:''}
-   <td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t} · out ${c.rel}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td>
+   <td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t} · out ${c.rel}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td>
    <td>${flagBadge(c.flag)}</td>
    <td>${lead&&c.flag!=='pending'?`<button class="dd" data-prio="${c.t}">${c.prio?prioBadge(c.prio):'Set priority'}${ic('chevron_down','s16')}</button>`:prioBadge(c.prio)}</td>
    <td class="r num">${fmt(v[0],m)}</td><td class="r num">${fmt(v[1],m)}</td><td class="r num body1s">${fmt(v[2],m)}</td>
@@ -1143,8 +1191,8 @@ function vDash(){
   </div>
   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:16px;align-items:start">
    <div class="grid" style="grid-template-columns:1fr 1fr;grid-column:1/-1">
-    <div class="card"><div class="card-h"><span class="subtitle2">Actual vs house</span><span class="spacer"></span><span class="caption1 muted">${S.metric==='call'||S.metric==='overall'?'EPS':m.l}</span></div>${varianceChart(list)}</div>
-    <div class="card"><div class="card-h"><span class="subtitle2">Source verification</span></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Actual vs house</h2><span class="spacer"></span><span class="caption1 muted">${S.metric==='call'||S.metric==='overall'?'EPS':m.l}</span></div>${varianceChart(list)}</div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Source verification</h2></div>
       ${list.filter(c=>c.flag!=='pending').slice(0,6).map(c=>{const n=c.t==='CNTS'?S.sources.filter(s=>s.status==='verified').length:c.verdict==='verified'?5:c.verdict==='review'?3:c.t==='NWND'?1:0;
        return `<div style="margin-bottom:10px"><div class="row caption1"><span class="body1s">${c.t}</span><span class="spacer"></span><span class="muted num">${n}/5 sources</span></div><div class="pbar ${n>=3?'ok':''}" style="margin-top:4px"><i style="width:${n/5*100}%"></i></div></div>`}).join('')}
     </div>
@@ -1172,9 +1220,9 @@ function vCompare(list,lead){
    </div>
    <div style="padding:0 4px;overflow-x:auto"><table class="dg cmp"><thead>
     <tr style="height:60px"><th>Company</th>${slots.map((q,i)=>`<th class="q r" style="padding:8px">${q?`<div class="qhead" data-drop="${i}"><span>${q.l}</span><button class="btn subtle icon xs" data-unq="${q.k}" aria-label="Remove ${q.l}">${ic('dismiss','s16')}</button></div>`:`<div class="dropslot" data-drop="${i}">${ic('arrow_down','s16')}Drop a quarter</div>`}</th>`).join('')}<th>Trend</th></tr>
-    <tr><th class="caption1 muted" style="font-weight:400;height:32px">${m.l} · actual and % vs house</th>${slots.map(q=>`<th class="r caption1 muted" style="font-weight:400">${q?stats(q):''}</th>`).join('')}<th></th></tr>
+    <tr><th class="caption1 muted" style="font-weight:400;height:32px">${m.l} · actual and % vs house</th>${slots.map(q=>`<th class="r caption1 muted" style="font-weight:400">${q?stats(q):'<span class="sr-only">Empty slot</span>'}</th>`).join('')}<th><span class="sr-only">Actions</span></th></tr>
    </thead><tbody>
-    ${list.map(c=>`<tr data-open="${c.t}"><td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}</span></div></td>
+    ${list.map(c=>`<tr data-open="${c.t}"><td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t}</span></div></td>
      ${slots.map(q=>{if(!q)return '<td></td>';const v=hv(c,mk,q.k);if(v[2]==null)return '<td class="r muted">Awaiting</td>';const d=pct(v[2],v[0]);
        return `<td class="r num"><div class="ov"><span class="body1s">${fmt(v[2],m)}</span><small class="${d>=0?'delta-pos':'delta-neg'}">${(d>=0?'+':'')+d.toFixed(1)}%</small></div></td>`}).join('')}
      <td>${spark(c)}</td></tr>`).join('')}
@@ -1184,7 +1232,7 @@ function vCompare(list,lead){
 }
 
 function verdictDialog(c,can,vc){return S.vOpen?`<div class="vscrim" data-vclose></div>
-    <div class="vdialog card card-verdict" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="card-h"><span class="subtitle2" id="vTitle" style="font-size:var(--fontSizeBase500)">Your verdict · Contoso Pharma</span><span class="spacer"></span><button class="btn subtle icon" data-vclose aria-label="Close" style="color:#fff">${ic('dismiss')}</button></div>
+    <div class="vdialog card card-verdict" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="card-h"><h2 class="subtitle2" id="vTitle" style="font-size:var(--fontSizeBase500)">Your verdict · Contoso Pharma</h2><span class="spacer"></span><button class="btn subtle icon" data-vclose aria-label="Close" style="color:#fff">${ic('dismiss')}</button></div>
      <div class="vfig num"><span><b>$2.30</b> reported</span><span><b>$1.05</b> house est.</span><span><b>$1.34</b> underlying</span></div>
      <div class="row caption1" style="gap:6px;margin:-2px 0 14px;color:#fff">${ic('info','s16')}<span>A verdict can be confirmed once 3 of the 5 sources are verified.</span></div>
      <div class="seg" role="group" aria-label="Verdict">${['beat','inline','miss'].map(k=>`<button aria-pressed="${S.verdictPick===k}" data-vpick="${k}">${{beat:'Beat',inline:'In line',miss:'Miss'}[k]}</button>`).join('')}</div>
@@ -1229,17 +1277,17 @@ function vSources(){
      const ix=S.sources.map((s,i)=>[s,i]);const rank={unverified:0,rejected:1,analyzing:2};
      const todo=ix.filter(([s])=>s.status!=='verified').sort((a,b)=>rank[a[0].status]-rank[b[0].status]);
      const done=ix.filter(([s])=>s.status==='verified');
-     const head=(l,n,cls)=>`<div class="row colhead"><span class="dotc ${cls}"></span><span class="subtitle2">${l}</span><span class="badge b-inline">${n}</span></div>`;
+     const head=(l,n,cls)=>`<div class="row colhead"><span class="dotc ${cls}"></span><h2 class="subtitle2">${l}</h2><span class="badge b-inline">${n}</span></div>`;
      return `<div class="col" style="gap:16px">${head('Not verified',todo.length,'todo')}${todo.map(([s,i])=>srcCard(s,i)).join('')}
       <button class="card" data-na style="border:1px dashed var(--colorNeutralStroke1);box-shadow:none;display:grid;place-items:center;cursor:pointer;min-height:96px;color:var(--colorNeutralForeground2)"><span class="row">${ic('link')}Add a source</span></button></div>
       <div class="col" style="gap:16px">${head('Verified',done.length,'done')}${done.length?done.map(([s,i])=>srcCard(s,i)).join(''):`<div class="card" style="box-shadow:none;border:1px dashed var(--colorStatusSuccessBorder1);background:var(--colorStatusSuccessBackground1);text-align:center;padding:24px;color:var(--colorNeutralForeground2)">Sources you verify move here.</div>`}</div>`})()}
    </div>
    <div class="col" style="gap:16px;position:sticky;top:0">
     <button class="verdict-btn" id="verdictBtn" aria-haspopup="dialog"><span class="col" style="align-items:flex-start"><span>Verdict</span>${c.verdict==='confirmed'?`<span class="vsub">${{beat:'Beat',inline:'In line',miss:'Miss'}[S.verdictPick]} · confirmed</span>`:can?'':`<span class="vsub">Verify ${3-vc} more source${3-vc>1?'s':''} first</span>`}</span><svg class="ic s24"><use href="#i-chevron_right"/></svg></button>
-    <div class="card"><div class="card-h">${ic('history')}<span class="subtitle2">Audit trail</span></div>
+    <div class="card"><div class="card-h">${ic('history')}<h2 class="subtitle2">Audit trail</h2></div>
      ${S.log.filter(l=>/CNTS|Contoso/.test(l.a)).slice(0,6).map(l=>`<div class="row caption1" style="padding:5px 0;align-items:flex-start"><span class="num muted" style="width:40px">${l.t}</span><span><b>${l.w}</b> <span class="muted2">${l.a}</span></span></div>`).join('')}
     </div>
-    <div class="card"><div class="card-h"><span style="color:var(--aiTeal);display:flex">${ic('brain')}</span><span class="subtitle2">monAI read</span><span class="spacer"></span><span class="caption1 muted">from 4 sources</span></div>
+    <div class="card"><div class="card-h"><span style="color:var(--aiTeal);display:flex">${ic('brain')}</span><h2 class="subtitle2">monAI read</h2><span class="spacer"></span><span class="caption1 muted">from 4 sources</span></div>
      <p style="margin:0 0 10px">Headline adj. EPS of <b class="num">$2.30</b> is <b>+119%</b> vs the house estimate, but <b class="num">$0.96</b> comes from a one-time licensing gain (8-K, Note 4).</p>
      <p style="margin:0 0 10px">Underlying EPS of <b class="num">$1.34</b> is still <b>+28%</b> vs house and +7% vs underlying consensus. Revenue $3.41B beat on oncology volumes.</p>
      <div class="mbar warn" style="align-items:flex-start">${ic('f-warning20')}<span class="caption1"><b>Mixed figures</b>&nbsp; CNBC reports the ex-item figure. Not an error, but the headline and underlying numbers should not be mixed.</span></div>
@@ -1262,7 +1310,7 @@ function vNotes(){
       <div class="row"><span class="body1s">${n.by===me?'You':PEOPLE[n.by].n}</span><span class="caption1 muted num">${n.t}</span><span class="spacer"></span>${c?`<span class="caption1 muted">${c.n} · ${c.t}</span>`:''}<span class="badge ${n.tag==='08:30 review'?'b-brand':'b-inline'}">${n.tag}</span></div>
       <p style="margin:6px 0 0">${n.txt}</p></div></div></div>`}).join(''):`<div class="card" style="text-align:center;padding:32px"><div class="subtitle2">No notes here yet</div><div class="muted2" style="margin-top:4px">Write one on the right and it will show up for the whole desk.</div></div>`}
    </div>
-   <div class="card" style="position:sticky;top:0"><div class="card-h"><span class="subtitle2">New note</span></div>
+   <div class="card" style="position:sticky;top:0"><div class="card-h"><h2 class="subtitle2">New note</h2></div>
     <label class="col caption1" style="gap:4px"><span class="muted2">Company</span>
      <select id="noteCo" style="height:32px;padding:0 8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);background:var(--colorNeutralBackground1)"><option value="">General (desk)</option>${cos.map(c=>`<option value="${c.t}">${c.n}</option>`).join('')}</select></label>
     <label class="col caption1" style="gap:4px;margin-top:12px"><span class="muted2">Note</span>
@@ -1296,11 +1344,11 @@ function vCal(){
   <div class="grid" style="grid-template-columns:1fr 300px;align-items:start">
    <div class="card" style="padding:0;overflow:hidden">
     <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}
-     ${cells.map(c=>`<div class="day ${c.out?'out':''} ${c.d===28?'today':''} ${c.d===sel?'sel':''}" data-day="${c.d}"><span class="dn num">${c.dn}</span>${c.e.slice(0,3).map(([k,l])=>`<span class="ev ${k}">${l}</span>`).join('')}${c.e.length>3?`<span class="caption1 muted">+${c.e.length-3} more</span>`:''}</div>`).join('')}
+     ${cells.map((c,ci)=>`<button class="day ${c.out?'out':''} ${c.d===28?'today':''} ${c.d===sel?'sel':''}" ${c.out?'disabled aria-hidden="true" tabindex="-1"':`data-day="${c.d}" aria-pressed="${c.d===sel}"`}>${c.out?'':`<span class="sr-only">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][ci%7]} </span>`}<span class="dn num">${c.dn}</span>${c.out?'':`<span class="sr-only"> April${c.d===28?', today':''}, ${c.e.length?c.e.length+' event'+(c.e.length>1?'s':''):'no events'}${c.e.length?':':''} </span>`}${c.e.slice(0,3).map(([k,l])=>`<span class="ev ${k}">${l}</span>`).join('')}${c.e.length>3?`<span class="caption1 muted">+${c.e.length-3} more</span>`:''}</button>`).join('')}
     </div>
     <div class="legend caption1" style="padding:12px 16px"><span><i style="background:var(--colorBrandStroke1)"></i>Report release</span><span><i style="background:var(--colorPaletteLavenderForeground2)"></i>Earnings call</span><span><i style="background:var(--colorPaletteTealForeground2)"></i>Desk meeting</span><span><i style="background:var(--colorPaletteBerryForeground2)"></i>Out of office</span></div>
    </div>
-   <div class="card"><div class="card-h"><span class="subtitle2">${sel===28?'Today':sel+' April'}</span><span class="spacer"></span><span class="caption1 muted">${sel===28?'Tue 28 Apr':''}</span></div>
+   <div class="card"><div class="card-h"><h2 class="subtitle2">${sel===28?'Today':sel+' April'}</h2><span class="spacer"></span><span class="caption1 muted">${sel===28?'Tue 28 Apr':''}</span></div>
     ${sel===28?`<div class="tl">${agenda.map(([t,k,l])=>`<div class="tl-row ${t<'07:57'?'done':t==='08:00'?'now':''}"><span class="num caption1s" style="padding-top:2px">${t}</span><span class="tl-dot"></span><div class="col" style="padding-bottom:12px;min-width:0"><span class="ev ${k}" style="align-self:flex-start;font-size:12px;max-width:100%">${l}</span></div></div>`).join('')}</div>`
      :`${(ev[sel]||[]).map(([k,l])=>`<div class="ev ${k}" style="font-size:12px;margin-bottom:6px">${l}</div>`).join('')||'<span class="muted2">Nothing scheduled for your coverage.</span>'}`}
    </div>
@@ -1330,10 +1378,10 @@ function summaryDialog(){if(!S.sumOpen)return '';
 function allocTable(){
   return `<table class="dg"><thead><tr><th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th>Lead priority</th><th>Allocate to</th><th>Verdict</th><th>Updated</th></tr></thead><tbody>
   ${COS.map(c=>`<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''}" data-open="${c.t}">
-   <td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t} · out ${c.rel}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td>
+   <td><div class="co"><button class="rowlink body1s" data-open="${c.t}">${c.n}</button><span class="tk">${c.t} · out ${c.rel}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td>
    <td>${flagBadge(c.flag)}</td>
    <td>${c.flag!=='pending'?`<button class="dd" data-prio="${c.t}">${c.prio?prioBadge(c.prio):'Set priority'}${ic('chevron_down','s16')}</button>`:'<span class="muted">—</span>'}</td>
-   <td><button class="dd alloc" data-alloc="${c.t}" aria-haspopup="menu" aria-label="Allocate ${c.n}">${av(c.owner,'sm',false)}<span>${PEOPLE[c.owner].n}</span>${ic('chevron_down','s16')}</button></td>
+   <td><button class="dd alloc" data-alloc="${c.t}" aria-haspopup="menu">${av(c.owner,'sm',false)}<span>${PEOPLE[c.owner].n}</span><span class="sr-only">, change who covers ${c.n}</span>${ic('chevron_down','s16')}</button></td>
    <td>${c.flag==='pending'?'<span class="muted">—</span>':verdictTxt(c.verdict)}</td>
    <td class="caption1 muted" title="${c.upd}">${c.upd.split(' · ').pop()}</td></tr>`).join('')}</tbody></table>`}
 function vLead(){
@@ -1349,14 +1397,14 @@ function vLead(){
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
    ${[['Companies covered',COS.length,'2 analysts on desk today'],['Reports released',out.length,`${COS.length-out.length} due by 08:30`],['Surprises & misses',flagged.length,`${flagged.filter(c=>c.prio).length} prioritised`],['Verified',ver,`${rev} in review`]].map(([l,v,s])=>`<div class="card kpi"><span class="muted2">${l}</span><span class="v num">${v}</span><span class="caption1 muted">${s}</span></div>`).join('')}
   </div>
-  <div class="card" style="padding:0 0 4px;margin-top:16px"><div class="card-h" style="padding:12px 16px 0;margin:0"><span class="subtitle2">Allocation and priorities</span><span class="spacer"></span><span class="caption1 muted">Changes reach analysts instantly</span></div><div style="padding:0 4px;overflow-x:auto">${allocTable()}</div></div>
+  <div class="card" style="padding:0 0 4px;margin-top:16px"><div class="card-h" style="padding:12px 16px 0;margin:0"><h2 class="subtitle2">Allocation and priorities</h2><span class="spacer"></span><span class="caption1 muted">Changes reach analysts instantly</span></div><div style="padding:0 4px;overflow-x:auto">${allocTable()}</div></div>
   <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:16px;align-items:start">
-    <div class="card"><div class="card-h"><span class="subtitle2">Allocation</span></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Allocation</h2></div>
      ${['samay','tanishk','kavya'].map(k=>{const n=COS.filter(c=>c.owner===k).length;return `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--colorNeutralStroke2)">${av(k,'')}<div class="col" style="flex:1"><span class="body1s">${PEOPLE[k].n}</span><span class="caption1 muted">${k==='kavya'?'Out of office · 6 moved to Tanishk':k==='tanishk'?n+' companies · covering Kavya':n+' companies'}</span></div>${k==='kavya'?`<span class="st no caption1">${ic('i-archive')}Moved</span>`:`<span class="num body1s">${n}</span>`}</div>`}).join('')}
      <span class="caption1 muted" style="display:block;margin-top:8px">Transfer done yesterday 17:52 · Kavya's data-flow and sources carried over.</span>
     </div>
-    <div class="card"><div class="card-h"><span class="subtitle2">Actual vs house</span><span class="spacer"></span><span class="caption1 muted">EPS</span></div>${varianceChart(COS,340)}</div>
-    <div class="card"><div class="card-h">${ic('board')}<span class="subtitle2">Desk review · 08:30</span></div><span class="muted2">Agenda auto-built from Surprise and Important companies.</span>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">Actual vs house</h2><span class="spacer"></span><span class="caption1 muted">EPS</span></div>${varianceChart(COS,340)}</div>
+    <div class="card"><div class="card-h">${ic('board')}<h2 class="subtitle2">Desk review · 08:30</h2></div><span class="muted2">Agenda auto-built from Urgent and Important companies.</span>
      <ol style="margin:8px 0 0;padding-left:18px">${COS.filter(c=>c.prio).map(c=>`<li>${c.n} <span class="muted caption1">· ${PEOPLE[c.owner].n}</span></li>`).join('')}</ol></div>
   </div>`;
 }
@@ -1367,21 +1415,41 @@ function render(){
   const v={notes:vNotes,home:vHome,dash:vDash,sources:vSources,cal:vCal,lead:vLead}[S.view];
   $('#view').innerHTML=v();
   tickClock();
-  document.querySelectorAll('#view tr[data-open]').forEach(tr=>{tr.tabIndex=0;tr.setAttribute('role','link');const c=COS.find(x=>x.t===tr.dataset.open);if(c)tr.setAttribute('aria-label',`Open ${c.n} sources`)});
+  a11yPost();
   const hs='#'+VIEW2HASH[S.view];if(location.hash!==hs){try{location.hash=hs}catch(_){}}
+}
+function a11yPost(){
+  // roving tabindex + panel wiring for every tablist
+  document.querySelectorAll('#view [role=tablist]').forEach((tl,ti)=>{const tabs=[...tl.querySelectorAll('[role=tab]')];
+    tabs.forEach(t=>t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1);
+    if(!tabs.some(t=>t.tabIndex===0)&&tabs[0])tabs[0].tabIndex=0;
+    const strip=tl.closest('.tabstrip'),panel=strip&&strip.nextElementSibling;
+    if(panel&&tabs[0]&&tabs[0].dataset.metric!==undefined){panel.id='metricPanel';panel.setAttribute('role','tabpanel');const sel=tabs.find(t=>t.getAttribute('aria-selected')==='true');
+      if(sel){sel.id='tab-'+sel.dataset.metric;panel.setAttribute('aria-labelledby',sel.id)}tabs.forEach(t=>t.setAttribute('aria-controls','metricPanel'))}});
+  if(refocusSel){const el=document.querySelector(refocusSel);el&&el.focus();refocusSel=null}
 }
 const VIEW2HASH={home:'home',dash:'coverage',sources:'sources',cal:'calendar',notes:'notes',lead:'desk'};
 window.addEventListener('hashchange',()=>{const v=Object.keys(VIEW2HASH).find(k=>'#'+VIEW2HASH[k]===location.hash);if(!v||v===S.view)return;
   if(v==='lead')S.role='lead';if(v==='home'||v==='sources')S.role='analyst';S.view=v;S.vOpen=false;S.sumOpen=false;render();$('#view').scrollTop=0});
 
 /* ================= MENUS ================= */
-let menuEl=null;
-function closeMenu(){if(menuEl){menuEl.remove();menuEl=null}}
-function openMenu(anchor,items){closeMenu();menuEl=document.createElement('div');menuEl.className='menu';menuEl.setAttribute('role','menu');
+let menuEl=null,menuSel=null,refocusSel=null;
+const selFor=el=>{if(el.id)return '#'+el.id;for(const k of ['srcmenu','alloc','prio','nav','metric','period','nfilter','day','stage']){if(el.dataset[k]!==undefined)return `[data-${k}="${el.dataset[k]}"]`}return null};
+function closeMenu(refocus){if(menuEl){menuEl.remove();menuEl=null;if(refocus&&menuSel){const a=document.querySelector(menuSel);a&&a.focus()}}}
+function openMenu(anchor,items){closeMenu();menuSel=selFor(anchor);anchor.setAttribute('aria-expanded','true');menuEl=document.createElement('div');menuEl.className='menu';menuEl.setAttribute('role','menu');
   menuEl.innerHTML=items.map(it=>it==='-'?'<hr>':`<button role="menuitem" class="${it.danger?'danger':''}" data-mi="${it.k}" ${it.disabled?'disabled aria-disabled="true"':''}>${it.html||''}${it.ico?`<span style="display:flex;color:${it.c||'inherit'}">${ic(it.ico,'s16')}</span>`:''}${it.l}</button>`).join('');
   document.body.appendChild(menuEl);const r=anchor.getBoundingClientRect();
   menuEl.style.top=Math.min(r.bottom+4,innerHeight-menuEl.offsetHeight-8)+'px';menuEl.style.left=Math.min(r.left,innerWidth-menuEl.offsetWidth-8)+'px';
-  menuEl.querySelector('button')?.focus();return menuEl}
+  menuEl.querySelector('button:not([disabled])')?.focus();
+  menuEl.addEventListener('click',()=>{refocusSel=menuSel},true);
+  menuEl.addEventListener('keydown',ev=>{const its=[...menuEl.querySelectorAll('button:not([disabled])')],i=its.indexOf(document.activeElement);
+    if(ev.key==='ArrowDown'){ev.preventDefault();its[(i+1)%its.length].focus()}
+    else if(ev.key==='ArrowUp'){ev.preventDefault();its[(i-1+its.length)%its.length].focus()}
+    else if(ev.key==='Home'){ev.preventDefault();its[0].focus()}
+    else if(ev.key==='End'){ev.preventDefault();its[its.length-1].focus()}
+    else if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();anchor.setAttribute('aria-expanded','false');closeMenu(true)}
+    else if(ev.key==='Tab'){closeMenu(false)}});
+  return menuEl}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('#bulkBtn,[data-na],[data-alloc],[data-nfilter],#noteAdd,#sumBtn,[data-sumclose],#sumCopy,#sumShare,[data-ask],#verdictBtn,[data-vclose],#remX,#remSnooze,#remJoin,[data-unq],[data-q],[data-period],[data-contact],[data-nav],[data-metric],[data-open],[data-srcmenu],[data-prio],[data-vpick],[data-day],#roleSwitch,#aiBtn,#bellBtn,#drawerClose,#scrim,#confirmVerdict,#coPick,[data-mi]');
@@ -1451,8 +1519,13 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){const d=document.querySelector('.vdialog');if(d){const f=[...d.querySelectorAll('button:not([disabled]),textarea,input,[tabindex="0"]')];if(f.length){const a=document.activeElement,i=f.indexOf(a);
     if(i===-1){e.preventDefault();f[0].focus();return}if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus();return}if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();return}}}}
+  if(e.target.matches&&e.target.matches('[role=tab]')&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    const tabs=[...e.target.closest('[role=tablist]').querySelectorAll('[role=tab]')],i=tabs.indexOf(e.target);
+    const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    e.preventDefault();refocusSel=selFor(tabs[n]);tabs[n].click();if(refocusSel){const el=document.querySelector(refocusSel);el&&el.focus();refocusSel=null}return}
+  if(e.key==='Escape'&&document.body.classList.contains('nav-open')){closeNav(true);return}
   if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-open]')){e.target.click();return}
-  if(e.key==='Enter'&&e.target.matches('.card-logo')){e.target.click();return}if(e.key==='Escape')$('#notifPop').classList.add('hidden');if(e.key==='Escape'&&(S.vOpen||S.sumOpen)){S.vOpen=false;S.sumOpen=false;render();return}if(e.key==='Escape'){closeMenu();$('#drawer').classList.remove('open');$('#scrim').classList.remove('on')}});
+  if(e.key==='Enter'&&e.target.matches('.card-logo')){e.target.click();return}if(e.key==='Escape')$('#notifPop').classList.add('hidden');if(e.key==='Escape'&&(S.vOpen||S.sumOpen)){S.vOpen=false;S.sumOpen=false;render();return}if(e.key==='Escape'){closeMenu(true);$('#drawer').classList.remove('open');$('#scrim').classList.remove('on')}});
 
 const NOTIFS=[
  ['video','Contoso Pharma call starts at 08:00','Reminder 15 min ahead. monAI will transcribe and flag guidance changes.','Join','07:45'],
@@ -1477,7 +1550,7 @@ function openDrawer(){
 }
 function ask(q){S.chat.push({who:'me',t:q.replace(/[<>&]/g,'')});S.chat.push({who:'ai',t:ANSWERS[q]||'In the full product I would answer this from today\'s extracted data and sources. For this prototype, try one of the suggested questions.'});$('#drawerBody').innerHTML=chatHTML();$('#drawerBody').scrollTop=1e5}
 function toggleBell(){const p=$('#notifPop');if(!p.classList.contains('hidden')){p.classList.add('hidden');return}
-  p.innerHTML=`<div class="row" style="padding:12px 16px;border-bottom:1px solid var(--colorNeutralStroke2)"><span class="subtitle2" style="flex:1">Notifications</span><span class="caption1 muted">${NOTIFS.length} new</span></div>`+
+  p.innerHTML=`<div class="row" style="padding:12px 16px;border-bottom:1px solid var(--colorNeutralStroke2)"><h2 class="subtitle2" style="flex:1">Notifications</h2><span class="caption1 muted">${NOTIFS.length} new</span></div>`+
    NOTIFS.map(([i,t,b,a,tm])=>`<div class="notif"><span class="nico">${ic(i)}</span><div class="col" style="flex:1;min-width:0"><div class="row"><span class="body1s" style="flex:1">${t}</span><span class="caption1 muted num">${tm}</span></div><span class="caption1 muted2">${b}</span>${a?`<div><button class="btn sm" style="margin-top:8px">${a}</button></div>`:''}</div></div>`).join('');
   p.classList.remove('hidden');$('#bellDot').classList.add('hidden')}
 
@@ -1502,6 +1575,14 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='searchIn')return;
   if(e.key==='ArrowDown'){const b=$('#searchPop button');if(b){e.preventDefault();b.focus()}}
   if(e.key==='Escape'){$('#searchIn').value='';paintSearch()}});
 document.addEventListener('click',e=>{if(e.target.closest('#searchPop [data-open]')){$('#searchIn').value='';paintSearch()}else if(!e.target.closest('.search'))$('#searchPop').classList.add('hidden')});
+/* skip link + responsive nav */
+document.getElementById('skipBtn').addEventListener('click',()=>{const m=$('#view');const h=m.querySelector('h1');m.focus();m.scrollTop=0});
+function openNav(){document.body.classList.add('nav-open');$('#navToggle').setAttribute('aria-expanded','true');setTimeout(()=>document.querySelector('.nav .nav-item')?.focus(),50)}
+function closeNav(ret){document.body.classList.remove('nav-open');$('#navToggle').setAttribute('aria-expanded','false');if(ret)$('#navToggle').focus()}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#navToggle')){openNav();return}
+  if(e.target.closest('#navClose')&&matchMedia('(max-width:1000px)').matches){closeNav(true);return}
+  if(document.body.classList.contains('nav-open')&&(e.target.closest('.nav [data-nav]')||!e.target.closest('.nav')))closeNav(false)});
 /* countdown */
 function paintCountdown(){const h=Math.floor(S.secs/3600),m=Math.floor(S.secs%3600/60),s=S.secs%60;
   const open=S.secs===0;$('#countdown').classList.toggle('open',open);$('#cdLabel').textContent=open?'Market':'Market opens in';
@@ -1546,9 +1627,9 @@ function paintScenario(){const b=$('#scn'),st=STAGES[S.stage];
    <button class="scn-btn ghost" data-stage="${S.stage-1}" ${S.stage===0?'disabled':''}>Back</button>
    ${S.stage<STAGES.length-1?`<button class="scn-btn" data-stage="${S.stage+1}">Next</button>`:`<button class="scn-btn" id="scnFinish">Finish</button>`}
    <button class="scn-x" id="scnClose" aria-label="Close scenario">${ic('dismiss','s16')}</button>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-stage],#scnClose,#scnFinish,#scnPill');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-stage],#scnClose,#scnFinish,#scnPill,#scnPill2');if(!t)return;
   if(t.id==='scnClose'||t.id==='scnFinish'){S.scnOpen=false;paintScenario();return}
-  if(t.id==='scnPill'){S.scnOpen=true;paintScenario();return}
+  if(t.id==='scnPill'||t.id==='scnPill2'){S.scnOpen=true;paintScenario();return}
   const n=+t.dataset.stage;if(n>=0&&n<STAGES.length)applyStage(n)});
 render();
 applyStage(0);
