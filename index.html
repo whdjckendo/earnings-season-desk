@@ -595,7 +595,7 @@ svg.ic.s24{width:24px;height:24px}
 .st.bad svg{color:var(--colorStatusDangerForeground1)}
 
 /* Cards */
-.content{flex:1;overflow:auto;padding:24px 28px 40px}
+.content{flex:1;overflow:auto;padding:24px 28px 80px}
 .card{background:var(--colorNeutralBackground1);border-radius:var(--borderRadiusLarge);box-shadow:var(--shadow4);padding:16px}
 .card-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .grid{display:grid;gap:16px}
@@ -613,7 +613,8 @@ svg.ic.s24{width:24px;height:24px}
 .dg tbody tr{cursor:pointer}
 .dg tbody tr:hover{background:var(--colorSubtleBackgroundHover)}
 .dg tbody tr.sel{background:var(--colorBrandBackground2)}
-.dg tbody tr.priority,.dg tbody tr.priority.sel{background:var(--brandLogo);color:#fff}
+.dg tbody tr.priority{background:var(--brandLogo);color:#fff}
+.dg tbody tr.priority.sel{background:#0F2E9E;box-shadow:inset 4px 0 0 #fff}
 .dg tbody tr.priority:hover{background:#1a49db}
 .dg tbody tr.priority td{border-bottom-color:rgba(255,255,255,.25)}
 .dg tbody tr.priority .tk,.dg tbody tr.priority .muted,.dg tbody tr.priority .muted2{color:rgba(255,255,255,.82)}
@@ -745,7 +746,7 @@ svg.ic.s24{width:24px;height:24px}
 .vdialog{position:fixed;z-index:71;top:50%;left:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 32px));padding:20px 24px 24px;box-shadow:var(--shadow64);animation:vin var(--durationNormal) var(--curveDecelerateMid)}
 @keyframes vin{from{opacity:0;transform:translate(-50%,-48%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @media (prefers-reduced-motion:reduce){.vdialog{animation:none}}
-.bdot{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--colorStatusDangerBackground3);color:#fff;font-size:10px;font-weight:var(--fontWeightSemibold);line-height:16px}
+.bdot{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--colorStatusDangerBackground3);color:#fff;font-size:12px;font-weight:var(--fontWeightSemibold);line-height:16px}
 .notif-pop{position:fixed;top:68px;right:16px;width:380px;max-height:70vh;overflow:auto;z-index:60;background:var(--colorNeutralBackground1);border-radius:var(--borderRadiusLarge);box-shadow:var(--shadow16);border:1px solid var(--colorTransparentStroke)}
 .notif{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--colorNeutralStroke2)}
 .notif:last-child{border-bottom:0}.notif:hover{background:var(--colorNeutralBackground1Hover)}
@@ -770,9 +771,17 @@ svg.ic.s24{width:24px;height:24px}
 .scn-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .scn-btn:disabled{opacity:.35;cursor:default}
 .scn-x{width:28px;height:28px;display:grid;place-items:center;border:0;background:transparent;color:rgba(255,255,255,.8);border-radius:var(--borderRadiusMedium);cursor:pointer}.scn-x:hover{background:rgba(255,255,255,.12)}
-.scn-pill{position:fixed;z-index:80;bottom:16px;left:calc(var(--navWidth) + 16px);height:32px;padding:0 14px;border-radius:16px;border:0;background:var(--colorNeutralBackgroundInverted,#292929);color:#fff;font:inherit;font-weight:var(--fontWeightSemibold);cursor:pointer;box-shadow:var(--shadow8)}
+.scn-pill{position:fixed;z-index:80;bottom:76px;left:20px;height:32px;padding:0 14px;border-radius:16px;border:0;background:var(--colorNeutralBackgroundInverted,#292929);color:#fff;font:inherit;font-weight:var(--fontWeightSemibold);cursor:pointer;box-shadow:var(--shadow8)}
 body.scn-on .toast-host{bottom:112px}
 body.scn-on .content{padding-bottom:120px}
+.bc{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.vfig{display:flex;gap:16px;flex-wrap:wrap;margin:-4px 0 10px;color:#fff}.vfig b{font-size:var(--fontSizeBase400)}
+.search-pop{position:absolute;top:36px;left:0;right:0;z-index:60;background:var(--colorNeutralBackground1);border-radius:var(--borderRadiusMedium);box-shadow:var(--shadow16);padding:4px;max-height:320px;overflow:auto}
+.search-pop button{display:flex;width:100%;align-items:center;gap:8px;padding:8px;border:0;background:transparent;border-radius:var(--borderRadiusMedium);text-align:left;cursor:pointer;color:var(--colorNeutralForeground1)}
+.search-pop button:hover,.search-pop button:focus-visible{background:var(--colorNeutralBackground1Hover)}
+.dg tbody tr[data-open]:focus-visible{outline:2px solid var(--colorStrokeFocus2);outline-offset:-2px}
+.drawer{visibility:hidden}.drawer.open{visibility:visible}
+.toast-undo{margin-left:8px;align-self:center}
 .chart-lbl{font-size:11px;fill:var(--colorNeutralForeground3);font-family:var(--fontFamilyBase)}
 .hidden{display:none!important}
 .row{display:flex;align-items:center;gap:8px}
@@ -872,7 +881,7 @@ body.scn-on .content{padding-bottom:120px}
     <div class="nav-foot">
       <span class="avatar" id="meAv">SA</span>
       <div class="col" style="flex:1"><span class="body1s" id="meName">Samay</span><span class="caption1 muted" id="meRole">Analyst</span></div>
-      <button class="btn subtle icon" aria-label="Settings"><svg class="ic"><use href="#i-settings"/></svg></button>
+      <button class="btn subtle icon" aria-label="Settings" data-na><svg class="ic"><use href="#i-settings"/></svg></button>
     </div>
   </nav>
 
@@ -881,7 +890,7 @@ body.scn-on .content{padding-bottom:120px}
     <header class="header">
       <div class="col" id="greetBlock"><span class="title2" id="greet">Good morning, Samay.</span><span class="caption1 muted num" data-clock>Tuesday, 28 April 2026 · 07:57:15 IST</span></div>
       <div class="spacer"></div>
-      <label class="search"><svg class="ic s16"><use href="#i-search"/></svg><input placeholder="Search" aria-label="Search"></label>
+      <label class="search" style="position:relative"><svg class="ic s16"><use href="#i-search"/></svg><input id="searchIn" placeholder="Search" aria-label="Search companies" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPop"><div class="search-pop hidden" id="searchPop" role="listbox"></div></label>
       <div class="countdown" id="countdown" role="timer" aria-live="off">
         <svg class="ic"><use href="#i-clock"/></svg>
         <div class="col"><span class="caption1" id="cdLabel">Market opens in</span><span class="t num" id="cdTime">01:32:45</span></div>
@@ -978,7 +987,7 @@ const SOURCE_TEMPL=[
 const STATUS={
  verified:{l:'Verified',cls:'ok',ico:'f-checkmark_circle'},
  unverified:{l:'Unverified',cls:'no',ico:'question_circle'},
- analyzing:{l:'AI analyzing',cls:'ai',ico:'arrow_sync'},
+ analyzing:{l:'monAI analyzing',cls:'ai',ico:'arrow_sync'},
  rejected:{l:'Rejected',cls:'bad',ico:'f-diamond_dismiss'},
 };
 
@@ -993,7 +1002,7 @@ const S={noteFilter:'all',notes:[
    {t:'07:41',w:'You',a:'verified LSEG Refinitiv for CNTS'},
    {t:'07:30',w:'You',a:'verified IR press release for CNTS'},
    {t:'07:30',w:'You',a:'marked NWND as in line — to be verified'},
-   {t:'06:58',w:'Rashmi',a:'flagged CNTS as Surprise and FBRK as Important'},
+   {t:'06:58',w:'Rashmi',a:'marked CNTS as Urgent and FBRK as Important'},
    {t:'06:14',w:'monAI',a:'classified CNTS as Surprise (+119% vs house)'},
   ],calSel:28, secs:1*3600+32*60+45};
 
@@ -1005,11 +1014,13 @@ const fmt=(v,m)=>v==null?'—':(m.u||'')+v.toFixed(m.d)+(m.sf||'');
 const pct=(a,b)=>b?((a-b)/Math.abs(b))*100:0;
 const presence=p=>`<span class="presence ${p}" title="${p==='ooo'?'Out of office':'Available'}"><svg><use href="#${p==='ooo'?'p-oof':'p-available'}"/></svg></span>`;
 const flagBadge=f=>({surprise:`<span class="badge b-surprise">${ic('f-warning20')}Surprise</span>`,miss:`<span class="badge b-miss">${ic('arrow_trending_down')}Miss</span>`,beat:`<span class="badge b-beat">${ic('arrow_trending')}Beat</span>`,inline:`<span class="badge b-inline">In line</span>`,pending:`<span class="badge b-pending">${ic('clock')}Awaiting report</span>`}[f]);
-const prioBadge=p=>p==='surprise'?`<span class="badge b-solid-warn">Surprise</span>`:p==='important'?`<span class="badge b-solid-important">Important</span>`:`<span class="muted caption1">—</span>`;
-const verdictTxt=v=>({todo:`<span class="st no">${ic('circle_hint')}To be verified</span>`,review:`<span class="st ai">${ic('f-circle_half')}In review</span>`,verified:`<span class="st ok">${ic('f-checkmark_circle')}Verified</span>`,confirmed:`<span class="st ok">${ic('f-checkmark_circle')}Confirmed</span>`}[v]);
-function toast(title,body,kind='ok'){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
-  el.innerHTML=`<span style="color:${kind==='ok'?'var(--colorStatusSuccessForeground1)':'var(--colorBrandForeground1)'}">${ic(kind==='ok'?'f-checkmark_circle':'info')}</span><div class="col"><span class="body1s">${title}</span>${body?`<span class="caption1 muted2">${body}</span>`:''}</div>`;
-  $('#toasts').appendChild(el);setTimeout(()=>el.remove(),3800)}
+const prioBadge=p=>p==='surprise'?`<span class="badge b-solid-warn">Urgent</span>`:p==='important'?`<span class="badge b-solid-important">Important</span>`:`<span class="muted caption1">—</span>`;
+const verdictTxt=v=>({todo:`<span class="st no">${ic('circle_hint')}Needs verdict</span>`,review:`<span class="st ai">${ic('f-circle_half')}In review</span>`,verified:`<span class="st ok">${ic('f-checkmark_circle')}Confirmed</span>`,confirmed:`<span class="st ok">${ic('f-checkmark_circle')}Confirmed</span>`}[v]);
+function toast(title,body,kind='ok',undo){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+  el.innerHTML=`<span style="color:${kind==='ok'?'var(--colorStatusSuccessForeground1)':'var(--colorBrandForeground1)'}">${ic(kind==='ok'?'f-checkmark_circle':'info')}</span><div class="col" style="flex:1"><span class="body1s">${title}</span>${body?`<span class="caption1 muted2">${body}</span>`:''}</div>${undo?'<button class="btn sm toast-undo">Undo</button>':''}`;
+  if(undo)el.querySelector('.toast-undo').onclick=ev=>{ev.stopPropagation();undo();el.remove()};
+  $('#toasts').appendChild(el);setTimeout(()=>el.remove(),undo?8000:3800)}
+const NA=()=>toast('Not in this prototype','This control is shown for the flow; it isn’t wired up here.','info');
 function nowStr(){const t=7*3600+57*60+15+(5565-S.secs);const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 function logIt(a,w='You'){S.log.unshift({t:nowStr(),w,a})}
 const mine=()=>COS.filter(c=>c.owner==='samay');
@@ -1021,7 +1032,7 @@ function renderNav(){
    :[['lead','board','Desk overview'],['dash','grid_dots','All coverage',COS.length],['cal','calendar_ltr','Calendar'],['notes','note','Notes']];
   $('#navItems').innerHTML=items.map(([k,i,l,c])=>`<button class="nav-item" data-nav="${k}" ${S.view===k?'aria-current="page"':''}>${ic(S.view===k?'f-'+i:i)}<span>${l}</span>${c?`<span class="count caption1 muted">${c}</span>`:''}</button>`).join('');
   const team=['rashmi','samay','tanishk','kavya'];
-  const load={samay:'6 companies',tanishk:'Covering Kavya',kavya:'Out of office',rashmi:'Lead'};
+  const cnt=k=>COS.filter(c=>c.owner===k).length;const load={samay:cnt('samay')+' companies',tanishk:cnt('tanishk')?(COS.some(c=>c.owner==='tanishk'&&c.from==='kavya')?'Covering Kavya':cnt('tanishk')+' companies'):'No companies',kavya:'Out of office',rashmi:'Lead'};
   const meK=S.role==='analyst'?'samay':'rashmi';
   $('#teamList').innerHTML=team.filter(k=>k!==meK).map(k=>`<div class="team-row">${av(k)}<div class="meta col"><span class="caption1s">${k===meK?'You':PEOPLE[k].n}</span><span class="caption1 muted">${load[k]}</span></div>${k===meK?'':`<button class="btn subtle icon xs" data-contact="call:${k}" aria-label="Call ${PEOPLE[k].n}" title="Call ${PEOPLE[k].n}">${ic('call','s16')}</button><button class="btn subtle icon xs" data-contact="chat:${k}" aria-label="Message ${PEOPLE[k].n}" title="Message ${PEOPLE[k].n}">${ic('chat','s16')}</button>`}</div>`).join('');
   const me=S.role==='analyst'?'samay':'rashmi';
@@ -1059,7 +1070,7 @@ function vHome(){
   <div class="grid" style="grid-template-columns:1fr;margin-top:16px">
     <div class="card card-logo" data-nav="dash" role="link" tabindex="0" aria-label="Open my coverage">
       <div class="card-h"><span class="subtitle2">Priorities from Rashmi</span><span class="badge b-onlogo">${prio.length}</span><span class="spacer"></span><button class="btn subtle sm" data-nav="dash">Open coverage ${ic('chevron_right','s16')}</button></div>
-      <table class="dg"><thead><tr><th>Company</th><th>Priority</th><th>monAI flag</th><th class="r">House est.</th><th class="r">Actual</th><th>Status</th><th></th></tr></thead><tbody>
+      <table class="dg"><thead><tr><th>Company</th><th>Priority</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th class="r">House est.</th><th class="r">Actual</th><th>Status</th><th></th></tr></thead><tbody>
       ${prio.map(c=>`<tr class="priority ${c.prio==='important'?'imp':''}"><td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}</span></div></td><td>${prioBadge(c.prio)}</td><td>${flagBadge(c.flag)}</td><td class="r num">${fmt(c.m.eps[0],METRICS[1])}</td><td class="r num">${fmt(c.m.eps[2],METRICS[1])}</td><td>${verdictTxt(c.verdict)}</td><td class="r"><button class="btn sm" data-open="${c.t}">Verify sources</button></td></tr>`).join('')}
       </tbody></table>
     </div>
@@ -1077,7 +1088,7 @@ function covTable(list,lead){
   if(S.metric==='overall'){
    const cell=(c,k)=>{const mm=METRICS.find(x=>x.k===k),v=c.m[k];if(!v||v[2]==null)return '<td class="r muted">—</td>';const d=pct(v[2],v[0]);
      return `<td class="r num"><div class="ov"><span class="body1s">${fmt(v[2],mm)}</span><small class="${d>=0?'delta-pos':'delta-neg'}" title="vs house estimate">${(d>=0?'+':'')+d.toFixed(1)}%</small></div></td>`};
-   return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th>monAI flag</th><th>Lead priority</th><th class="r">Guidance</th><th class="r">EPS</th><th class="r">Income</th><th class="r">GAAP</th><th>Earnings call</th><th>Verdict</th></tr></thead><tbody>
+   return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th>Lead priority</th><th class="r">Guidance</th><th class="r">EPS</th><th class="r">Income</th><th class="r">GAAP</th><th>Earnings call</th><th>Verdict</th></tr></thead><tbody>
    ${list.map(c=>{const done=c.call<'07:57',now=c.call==='08:00';return `<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''}" data-open="${c.t}">${lead?`<td>${av(c.owner)}</td>`:''}
     <td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td><td>${flagBadge(c.flag)}</td><td>${prioBadge(c.prio)}</td>
     ${cell(c,'guide')}${cell(c,'eps')}${cell(c,'rev')}${cell(c,'gaap')}
@@ -1090,7 +1101,7 @@ function covTable(list,lead){
      <td>${done?`<span class="st ok">${ic('f-checkmark_circle')}Attended</span>`:now?`<span class="st ai">${ic('f-circle_half')}In progress</span>`:`<span class="st no">${ic('clock')}Scheduled</span>`}</td>
      <td class="muted2">${done?(c.flag==='miss'?'Cautious · guidance cut':'Confident'):'—'}</td><td class="r">${now?`<button class="btn primary sm">Join</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
   }
-  return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th>monAI flag</th><th>Lead priority</th><th class="r">House est.</th><th class="r">Consensus</th><th class="r">Actual</th><th class="r">vs house</th><th>Verdict</th><th>${lead?'Updated':'Last updated'}</th></tr></thead><tbody>
+  return `<table class="dg"><thead><tr>${lead?'<th>Analyst</th>':''}<th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th>Lead priority</th><th class="r">House est.</th><th class="r">Consensus</th><th class="r">Actual</th><th class="r">vs house</th><th>Verdict</th><th>${lead?'Updated':'Last updated'}</th></tr></thead><tbody>
   ${list.map(c=>{const v=c.m[S.metric]||c.m.eps;const d=v[2]==null?null:pct(v[2],v[0]);
    return `<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''} ${S.co===c.t&&!lead?'sel':''}" data-open="${c.t}">
    ${lead?`<td>${av(c.owner)}</td>`:''}
@@ -1124,7 +1135,7 @@ function vDash(){
   return `
   <div class="page-h"><div class="col"><h1 class="title3">${lead?'All coverage':'My coverage'}</h1></div><span class="spacer"></span>
    <div class="tablist" role="tablist" aria-label="Reporting period">${['2026','Q1','Q2','Q3','Q4'].map(p=>`<button class="tab" role="tab" aria-selected="${S.period===p}" data-period="${p}">${p}</button>`).join('')}<button class="tab" role="tab" aria-selected="${S.period==='compare'}" data-period="compare">${ic('branch_compare','s16')}Compare</button></div>
-   <button class="btn">${ic('arrow_sync','s16')}Re-run AI extraction</button></div>
+   <button class="btn" data-na>${ic('arrow_sync','s16')}Re-run monAI extraction</button></div>
   ${S.period==='compare'?vCompare(list,lead):['Q2','Q3','Q4'].includes(S.period)?`<div class="card" style="padding:48px 24px;text-align:center"><div style="color:var(--colorNeutralForeground3);display:flex;justify-content:center;margin-bottom:8px">${ic('calendar_ltr','s24')}</div><div class="subtitle2">${S.period} 2026 season hasn't started</div><div class="muted2" style="margin-top:4px">Reports for ${S.period} arrive from ${{Q2:'July',Q3:'October',Q4:'January 2027'}[S.period]}. Your allocation will appear here once Rashmi assigns companies.</div><button class="btn" style="margin-top:16px" data-period="Q1">Back to Q1</button></div>`:`
   <div class="card" style="padding:0 0 4px">
     <div class="tabstrip">${metricTabs()}</div>
@@ -1174,6 +1185,8 @@ function vCompare(list,lead){
 
 function verdictDialog(c,can,vc){return S.vOpen?`<div class="vscrim" data-vclose></div>
     <div class="vdialog card card-verdict" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="card-h"><span class="subtitle2" id="vTitle" style="font-size:var(--fontSizeBase500)">Your verdict · Contoso Pharma</span><span class="spacer"></span><button class="btn subtle icon" data-vclose aria-label="Close" style="color:#fff">${ic('dismiss')}</button></div>
+     <div class="vfig num"><span><b>$2.30</b> reported</span><span><b>$1.05</b> house est.</span><span><b>$1.34</b> underlying</span></div>
+     <div class="row caption1" style="gap:6px;margin:-2px 0 14px;color:#fff">${ic('info','s16')}<span>A verdict can be confirmed once 3 of the 5 sources are verified.</span></div>
      <div class="seg" role="group" aria-label="Verdict">${['beat','inline','miss'].map(k=>`<button aria-pressed="${S.verdictPick===k}" data-vpick="${k}">${{beat:'Beat',inline:'In line',miss:'Miss'}[k]}</button>`).join('')}</div>
      <label class="col caption1" style="margin-top:12px;gap:4px"><span class="muted2">Note for the 08:30 review</span>
       <textarea rows="3" style="font:inherit;padding:8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);resize:vertical">Underlying beat; headline inflated by licensing gain. Watch FY guide on the call.</textarea></label>
@@ -1193,11 +1206,11 @@ function vSources(){
     <div class="row caption1" style="flex-wrap:wrap"><span class="muted2">Extracted</span><span class="body1s num">$${s.val.toFixed(2)}</span>
      ${s.conflict?`<span class="st warn">${ic('f-warning20')}Excludes one-time gain</span>`:`<span class="st ok">${ic('f-checkmark_circle')}Matches IR</span>`}
      <span class="spacer"></span><span class="muted" style="white-space:nowrap">${s.conf}% confidence</span></div>
-    <div class="row caption1 muted">${s.by?`${ic('history','s16')}Last verified by ${s.by}`:`${ic('history','s16')}Not yet reviewed`}<span class="spacer"></span><button class="link caption1">${ic('open','s16')} Open source</button></div>
+    <div class="row caption1 muted">${s.by?`${ic('history','s16')}Last verified by ${s.by}`:`${ic('history','s16')}Not yet reviewed`}<span class="spacer"></span><button class="link caption1" data-na>${ic('open','s16')} Open source</button></div>
    </div>`};
   return `
   <div class="page-h">
-   <div class="col"><div class="row"><h1 class="title3">${c.n}</h1><span class="muted2">${c.t}</span>${flagBadge(c.flag)}${c.prio?`<span class="caption1 muted">Lead priority</span>${prioBadge(c.prio)}`:''}</div>
+   <div class="col"><nav class="bc caption1" aria-label="Breadcrumb"><button class="link caption1" data-nav="dash">My coverage</button><span class="muted" aria-hidden="true">›</span><span class="muted2" aria-current="page">${c.n}</span></nav><div class="row"><h1 class="title3">${c.n}</h1><span class="muted2">${c.t}</span>${flagBadge(c.flag)}${c.prio?`<span class="caption1 muted">Lead priority</span>${prioBadge(c.prio)}`:''}</div>
     <span class="muted2">Report out ${c.rel} · flagged by monAI, prioritised by Rashmi at 06:58</span></div>
    <span class="spacer"></span>
    <button class="btn" id="coPick">Next priority${ic('chevron_right','s16')}</button>
@@ -1217,8 +1230,8 @@ function vSources(){
      const todo=ix.filter(([s])=>s.status!=='verified').sort((a,b)=>rank[a[0].status]-rank[b[0].status]);
      const done=ix.filter(([s])=>s.status==='verified');
      const head=(l,n,cls)=>`<div class="row colhead"><span class="dotc ${cls}"></span><span class="subtitle2">${l}</span><span class="badge b-inline">${n}</span></div>`;
-     return `<div class="col" style="gap:16px">${head('To verify',todo.length,'todo')}${todo.map(([s,i])=>srcCard(s,i)).join('')}
-      <button class="card" style="border:1px dashed var(--colorNeutralStroke1);box-shadow:none;display:grid;place-items:center;cursor:pointer;min-height:96px;color:var(--colorNeutralForeground2)"><span class="row">${ic('link')}Add a source</span></button></div>
+     return `<div class="col" style="gap:16px">${head('Not verified',todo.length,'todo')}${todo.map(([s,i])=>srcCard(s,i)).join('')}
+      <button class="card" data-na style="border:1px dashed var(--colorNeutralStroke1);box-shadow:none;display:grid;place-items:center;cursor:pointer;min-height:96px;color:var(--colorNeutralForeground2)"><span class="row">${ic('link')}Add a source</span></button></div>
       <div class="col" style="gap:16px">${head('Verified',done.length,'done')}${done.length?done.map(([s,i])=>srcCard(s,i)).join(''):`<div class="card" style="box-shadow:none;border:1px dashed var(--colorStatusSuccessBorder1);background:var(--colorStatusSuccessBackground1);text-align:center;padding:24px;color:var(--colorNeutralForeground2)">Sources you verify move here.</div>`}</div>`})()}
    </div>
    <div class="col" style="gap:16px;position:sticky;top:0">
@@ -1226,11 +1239,11 @@ function vSources(){
     <div class="card"><div class="card-h">${ic('history')}<span class="subtitle2">Audit trail</span></div>
      ${S.log.filter(l=>/CNTS|Contoso/.test(l.a)).slice(0,6).map(l=>`<div class="row caption1" style="padding:5px 0;align-items:flex-start"><span class="num muted" style="width:40px">${l.t}</span><span><b>${l.w}</b> <span class="muted2">${l.a}</span></span></div>`).join('')}
     </div>
-    <div class="card"><div class="card-h"><span style="color:var(--aiTeal);display:flex">${ic('brain')}</span><span class="subtitle2">AI read</span><span class="spacer"></span><span class="caption1 muted">from 4 sources</span></div>
+    <div class="card"><div class="card-h"><span style="color:var(--aiTeal);display:flex">${ic('brain')}</span><span class="subtitle2">monAI read</span><span class="spacer"></span><span class="caption1 muted">from 4 sources</span></div>
      <p style="margin:0 0 10px">Headline adj. EPS of <b class="num">$2.30</b> is <b>+119%</b> vs the house estimate, but <b class="num">$0.96</b> comes from a one-time licensing gain (8-K, Note 4).</p>
      <p style="margin:0 0 10px">Underlying EPS of <b class="num">$1.34</b> is still <b>+28%</b> vs house and +7% vs underlying consensus. Revenue $3.41B beat on oncology volumes.</p>
      <div class="mbar warn" style="align-items:flex-start">${ic('f-warning20')}<span class="caption1"><b>Mixed figures</b>&nbsp; CNBC reports the ex-item figure. Not an error, but the headline and underlying numbers should not be mixed.</span></div>
-     <div class="row" style="margin-top:12px"><button class="btn sm">${ic('arrow_sync','s16')}Redo analysis</button><button class="btn subtle sm">Show reasoning</button></div>
+     <div class="row" style="margin-top:12px"><button class="btn sm" data-na>${ic('arrow_sync','s16')}Redo analysis</button><button class="btn subtle sm" data-na>Show reasoning</button></div>
     </div>
    </div>
   </div>${verdictDialog(c,can,vc)}`;
@@ -1253,7 +1266,8 @@ function vNotes(){
     <label class="col caption1" style="gap:4px"><span class="muted2">Company</span>
      <select id="noteCo" style="height:32px;padding:0 8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);background:var(--colorNeutralBackground1)"><option value="">General (desk)</option>${cos.map(c=>`<option value="${c.t}">${c.n}</option>`).join('')}</select></label>
     <label class="col caption1" style="gap:4px;margin-top:12px"><span class="muted2">Note</span>
-     <textarea id="noteTxt" rows="5" placeholder="What did you find?" style="font:inherit;padding:8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);resize:vertical"></textarea></label>
+     <textarea id="noteTxt" rows="5" placeholder="What did you find?" aria-describedby="noteErr" style="font:inherit;padding:8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);resize:vertical"></textarea>
+     <span id="noteErr" class="row caption1 hidden" style="gap:6px;color:var(--colorStatusDangerForeground1)" role="alert">${ic('f-diamond_dismiss','s16')}Write a note before posting.</span></label>
     <label class="row caption1" style="margin-top:12px;gap:8px;cursor:pointer"><input type="checkbox" id="noteReview" checked style="width:16px;height:16px;accent-color:var(--colorBrandBackground)">Add to the 08:30 review</label>
     <button class="btn primary" id="noteAdd" style="width:100%;margin-top:12px">${ic('note','s16')}Post note</button>
    </div>
@@ -1310,11 +1324,11 @@ function summaryDialog(){if(!S.sumOpen)return '';
     <li><b>Proseware</b> missed by 23%; under review by Tanishk.</li>
     <li>${ver} of ${out.length} released reports verified · ${pend.length} reports still due (${pend.map(c=>c.t).join(', ')}).</li>
    </ul>
-   <div style="max-height:260px;overflow:auto;border:1px solid var(--colorNeutralStroke2);border-radius:var(--borderRadiusMedium)"><table class="dg"><thead><tr><th>Company</th><th>monAI flag</th><th class="r">EPS</th><th class="r">vs house</th><th>Verdict</th></tr></thead><tbody>${out.map(line).join('')}</tbody></table></div>
+   <div style="max-height:260px;overflow:auto;border:1px solid var(--colorNeutralStroke2);border-radius:var(--borderRadiusMedium)"><table class="dg"><thead><tr><th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th class="r">EPS</th><th class="r">vs house</th><th>Verdict</th></tr></thead><tbody>${out.map(line).join('')}</tbody></table></div>
    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" id="sumCopy">${ic('document_text','s16')}Copy summary</button><button class="btn primary" id="sumShare">${ic('send','s16')}Share with desk</button></div>
   </div>`}
 function allocTable(){
-  return `<table class="dg"><thead><tr><th>Company</th><th>monAI flag</th><th>Lead priority</th><th>Allocate to</th><th>Verdict</th><th>Updated</th></tr></thead><tbody>
+  return `<table class="dg"><thead><tr><th>Company</th><th><span class="row" style="gap:4px" title="monAI’s call: the reported figure vs the house estimate">monAI flag<span class="muted" style="display:flex" aria-hidden="true">${ic('info','s16')}</span></span></th><th>Lead priority</th><th>Allocate to</th><th>Verdict</th><th>Updated</th></tr></thead><tbody>
   ${COS.map(c=>`<tr class="${c.prio?'priority':''} ${c.prio==='important'?'imp':''}" data-open="${c.t}">
    <td><div class="co"><span class="body1s">${c.n}</span><span class="tk">${c.t} · out ${c.rel}${c.from?` · from ${PEOPLE[c.from].n}`:''}</span></div></td>
    <td>${flagBadge(c.flag)}</td>
@@ -1330,7 +1344,7 @@ function vLead(){
   const stage=[['Awaiting report',COS.length-out.length,'var(--colorNeutralBackground6)'],['AI flagged',out.length-ver-rev,'var(--colorBrandBackground2)'],['In review',rev,'var(--colorBrandStroke1)'],['Verified',ver,'var(--colorStatusSuccessBackground3)']];
   return `
   <div class="page-h"><div class="col"><h1 class="title3">Desk overview</h1></div><span class="spacer"></span>
-   <button class="btn">${ic('people_swap','s16')}Reallocate</button><button class="btn primary">${ic('board','s16')}Open 08:30 whiteboard</button><button class="btn" id="sumBtn" aria-haspopup="dialog">${ic('document_text','s16')}Summary</button></div>${summaryDialog()}
+   <button class="btn" id="bulkBtn" aria-haspopup="menu">${ic('people_swap','s16')}Reallocate</button><button class="btn primary" data-na>${ic('board','s16')}Open 08:30 whiteboard</button><button class="btn" id="sumBtn" aria-haspopup="dialog">${ic('document_text','s16')}Summary</button></div>${summaryDialog()}
   ${unprio.length?`<div class="mbar warn" style="margin-bottom:16px">${ic('f-warning20')}<span style="flex:1"><b>Needs a priority</b>&nbsp; ${unprio.length} flagged compan${unprio.length>1?'ies have':'y has'} no priority yet: <b>${unprio.map(c=>c.n).join(', ')}</b>. Analysts can't see them in their priority queue.</span><button class="btn sm" data-prio="${unprio[0].t}">Set priority</button></div>`:''}
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
    ${[['Companies covered',COS.length,'2 analysts on desk today'],['Reports released',out.length,`${COS.length-out.length} due by 08:30`],['Surprises & misses',flagged.length,`${flagged.filter(c=>c.prio).length} prioritised`],['Verified',ver,`${rev} in review`]].map(([l,v,s])=>`<div class="card kpi"><span class="muted2">${l}</span><span class="v num">${v}</span><span class="caption1 muted">${s}</span></div>`).join('')}
@@ -1353,7 +1367,12 @@ function render(){
   const v={notes:vNotes,home:vHome,dash:vDash,sources:vSources,cal:vCal,lead:vLead}[S.view];
   $('#view').innerHTML=v();
   tickClock();
+  document.querySelectorAll('#view tr[data-open]').forEach(tr=>{tr.tabIndex=0;tr.setAttribute('role','link');const c=COS.find(x=>x.t===tr.dataset.open);if(c)tr.setAttribute('aria-label',`Open ${c.n} sources`)});
+  const hs='#'+VIEW2HASH[S.view];if(location.hash!==hs){try{location.hash=hs}catch(_){}}
 }
+const VIEW2HASH={home:'home',dash:'coverage',sources:'sources',cal:'calendar',notes:'notes',lead:'desk'};
+window.addEventListener('hashchange',()=>{const v=Object.keys(VIEW2HASH).find(k=>'#'+VIEW2HASH[k]===location.hash);if(!v||v===S.view)return;
+  if(v==='lead')S.role='lead';if(v==='home'||v==='sources')S.role='analyst';S.view=v;S.vOpen=false;S.sumOpen=false;render();$('#view').scrollTop=0});
 
 /* ================= MENUS ================= */
 let menuEl=null;
@@ -1365,7 +1384,7 @@ function openMenu(anchor,items){closeMenu();menuEl=document.createElement('div')
   menuEl.querySelector('button')?.focus();return menuEl}
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-alloc],[data-nfilter],#noteAdd,#sumBtn,[data-sumclose],#sumCopy,#sumShare,[data-ask],#verdictBtn,[data-vclose],#remX,#remSnooze,#remJoin,[data-unq],[data-q],[data-period],[data-contact],[data-nav],[data-metric],[data-open],[data-srcmenu],[data-prio],[data-vpick],[data-day],#roleSwitch,#aiBtn,#bellBtn,#drawerClose,#scrim,#confirmVerdict,#coPick,[data-mi]');
+  const t=e.target.closest('#bulkBtn,[data-na],[data-alloc],[data-nfilter],#noteAdd,#sumBtn,[data-sumclose],#sumCopy,#sumShare,[data-ask],#verdictBtn,[data-vclose],#remX,#remSnooze,#remJoin,[data-unq],[data-q],[data-period],[data-contact],[data-nav],[data-metric],[data-open],[data-srcmenu],[data-prio],[data-vpick],[data-day],#roleSwitch,#aiBtn,#bellBtn,#drawerClose,#scrim,#confirmVerdict,#coPick,[data-mi]');
   if(!e.target.closest('#notifPop,#bellBtn'))$('#notifPop').classList.add('hidden');
   if(!t){closeMenu();return}
   if(t.dataset.mi!==undefined)return; // handled by menu handler
@@ -1374,19 +1393,26 @@ document.addEventListener('click',e=>{
   if(t.dataset.alloc!==undefined){e.stopPropagation();const c=COS.find(x=>x.t===t.dataset.alloc);
     const m=openMenu(t,['samay','tanishk','kavya'].map(k=>({k,html:av(k,'sm'),l:`${PEOPLE[k].n}<span class="caption1 muted" style="margin-left:auto;padding-left:12px">${k==='kavya'?'Out of office':COS.filter(x=>x.owner===k).length+' cos'}</span>`,disabled:k==='kavya'||k===c.owner})));
     m.onclick=ev=>{const b=ev.target.closest('[data-mi]');if(!b||b.disabled)return;const k=b.dataset.mi;closeMenu();const prev=c.owner;c.owner=k;c.upd='Rashmi · '+nowStr();
-      logIt(`moved ${c.t} from ${PEOPLE[prev].n} to ${PEOPLE[k].n}`,'Rashmi');toast(`${c.n} allocated to ${PEOPLE[k].n}`,`Moved from ${PEOPLE[prev].n} · sources and notes go with it`);render()};return}
+      logIt(`moved ${c.t} from ${PEOPLE[prev].n} to ${PEOPLE[k].n}`,'Rashmi');const load=COS.filter(x=>x.owner===k).length;
+      toast(`${c.n} allocated to ${PEOPLE[k].n}`,load>7?`${PEOPLE[k].n} now has ${load} companies. Consider rebalancing.`:`Moved from ${PEOPLE[prev].n} · sources and notes go with it`,load>7?'info':'ok',()=>{c.owner=prev;logIt(`moved ${c.t} back to ${PEOPLE[prev].n}`,'Rashmi');render()});render()};return}
+  if(t.id==='bulkBtn'){e.stopPropagation();const kav=COS.filter(x=>x.from==='kavya');
+    const m=openMenu(t,['samay','tanishk'].map(k=>({k,html:av(k,'sm',false),l:`Move all of Kavya’s ${kav.length} to ${PEOPLE[k].n}`,disabled:kav.every(x=>x.owner===k)})));
+    m.onclick=ev=>{const b=ev.target.closest('[data-mi]');if(!b||b.disabled)return;const k=b.dataset.mi;closeMenu();const prev=kav.map(x=>[x,x.owner]);
+      kav.forEach(x=>{x.owner=k;x.upd='Rashmi · '+nowStr()});logIt(`moved Kavya’s ${kav.length} companies to ${PEOPLE[k].n}`,'Rashmi');const load=COS.filter(x=>x.owner===k).length;
+      toast(`Kavya’s ${kav.length} companies moved to ${PEOPLE[k].n}`,load>7?`${PEOPLE[k].n} now has ${load} companies. Consider rebalancing.`:'',load>7?'info':'ok',()=>{prev.forEach(([x,o])=>x.owner=o);logIt('undid bulk reallocation','Rashmi');render()});render()};return}
+  if(t.dataset.na!==undefined){NA();return}
   if(t.dataset.prio!==undefined){e.stopPropagation();const c=COS.find(x=>x.t===t.dataset.prio);
-    const m=openMenu(t,[{k:'surprise',l:'Surprise',ico:'f-warning'},{k:'important',l:'Important',ico:'f-circle'},'-',{k:'none',l:'No priority'}]);
+    const m=openMenu(t,[{k:'surprise',l:'Urgent',ico:'f-warning20'},{k:'important',l:'Important',ico:'f-circle'},'-',{k:'none',l:'No priority'}]);
     m.onclick=ev=>{const b=ev.target.closest('[data-mi]');if(!b)return;c.prio=b.dataset.mi==='none'?null:b.dataset.mi;closeMenu();
-      if(c.prio){logIt(`flagged ${c.t} as ${c.prio==='surprise'?'Surprise':'Important'}`,'Rashmi');toast(`${c.n} sent to ${PEOPLE[c.owner].n}`,`Marked ${c.prio==='surprise'?'Surprise':'Important'} · appears in their priority queue now`)}
+      if(c.prio){logIt(`marked ${c.t} as ${c.prio==='surprise'?'Urgent':'Important'}`,'Rashmi');toast(`${c.n} sent to ${PEOPLE[c.owner].n}`,`Marked ${c.prio==='surprise'?'Urgent':'Important'} · appears in their priority queue now`)}
       render()};return}
   closeMenu();
   if(t.dataset.nav){S.view=t.dataset.nav;render();$('#view').scrollTop=0;return}
   if(t.dataset.nfilter){S.noteFilter=t.dataset.nfilter;render();return}
-  if(t.id==='noteAdd'){const txt=$('#noteTxt').value.trim();if(!txt){$('#noteTxt').focus();toast('Write a note first','The note is empty.','info');return}
+  if(t.id==='noteAdd'){const txt=$('#noteTxt').value.trim();if(!txt){$('#noteErr').classList.remove('hidden');$('#noteTxt').style.borderColor='var(--colorStatusDangerBorder2)';$('#noteTxt').focus();return}
     const co=$('#noteCo').value||null;S.notes.unshift({by:S.role==='analyst'?'samay':'rashmi',co,t:nowStr(),txt:txt.replace(/[<>&]/g,''),tag:$('#noteReview').checked?'08:30 review':(co?'Note':'Desk')});
     logIt(`posted a note${co?' on '+co:''}`,S.role==='analyst'?'You':'Rashmi');toast('Note posted','Visible to the whole desk.');render();return}
-  if(t.id==='sumBtn'){S.sumOpen=true;render();return}
+  if(t.id==='sumBtn'){S.sumOpen=true;render();document.querySelector('.sumdialog [data-sumclose]')?.focus();return}
   if(t.dataset.sumclose!==undefined){S.sumOpen=false;render();$('#sumBtn')?.focus();return}
   if(t.id==='sumCopy'){const txt=document.querySelector('.sumdialog').innerText;try{navigator.clipboard.writeText(txt).then(()=>toast('Summary copied','Paste it into email or chat.'),()=>toast('Couldn\'t copy','Your browser blocked clipboard access.','info'))}catch(_){toast('Couldn\'t copy','Your browser blocked clipboard access.','info')}return}
   if(t.id==='sumShare'){S.sumOpen=false;logIt('shared the day summary with the desk','Rashmi');toast('Summary shared','Sent to Samay, Tanishk and the firm channel.');render();return}
@@ -1404,14 +1430,15 @@ document.addEventListener('click',e=>{
   if(t.dataset.open){if(t.dataset.open!=='CNTS'){toast('Prototype scope','Sources are mocked for Contoso Pharma; opening that one.','info')}
     S.co='CNTS';if(S.role==='lead'){S.role='analyst'}S.view='sources';render();$('#view').scrollTop=0;return}
   if(t.dataset.srcmenu!==undefined){e.stopPropagation();const i=+t.dataset.srcmenu,s=S.sources[i];
-    const m=openMenu(t,[{k:'verified',l:'Verified',ico:'f-checkmark_circle',c:'var(--colorStatusSuccessForeground1)'},{k:'analyzing',l:'Analyze',ico:'branch_fork'},{k:'unverified',l:'Unverify',ico:'f-question_circle'},{k:'redo',l:'Redo AI analysis',ico:'arrow_sync'},'-',{k:'delete',l:'Remove source',ico:'delete',danger:true}]);
+    const m=openMenu(t,[{k:'verified',l:'Verified',ico:'f-checkmark_circle',c:'var(--colorStatusSuccessForeground1)'},{k:'analyzing',l:'Analyze',ico:'branch_fork'},{k:'unverified',l:'Unverify',ico:'f-question_circle'},{k:'redo',l:'Redo monAI analysis',ico:'arrow_sync'},'-',{k:'delete',l:'Remove source',ico:'delete',danger:true}]);
     m.onclick=ev=>{const b=ev.target.closest('[data-mi]');if(!b)return;const k=b.dataset.mi;closeMenu();
-      if(k==='delete'){S.sources.splice(i,1);logIt(`removed ${s.name} for CNTS`);toast('Source removed',s.name+' · logged in audit trail')}
-      else if(k==='redo'){s.status='analyzing';s.conf=Math.min(99,s.conf+3);logIt(`re-ran AI analysis on ${s.name} for CNTS`);toast('AI analysis re-run',s.name,'info')}
-      else{s.status=k;s.by=k==='verified'?'you · '+nowStr():null;logIt(`${k==='verified'?'verified':k==='analyzing'?'sent to AI analysis':'unverified'} ${s.name} for CNTS`);
+      if(k==='delete'){S.sources.splice(i,1);logIt(`removed ${s.name} for CNTS`);toast(`${s.name} removed`,'Logged in the audit trail','ok',()=>{S.sources.splice(i,0,s);logIt(`restored ${s.name} for CNTS`);render()})}
+      else if(k==='redo'){s.status='analyzing';s.conf=Math.min(99,s.conf+3);logIt(`re-ran monAI analysis on ${s.name} for CNTS`);toast('monAI analysis re-run',s.name,'info')}
+      else{s.status=k;s.by=k==='verified'?'you · '+nowStr():null;logIt(`${k==='verified'?'verified':k==='analyzing'?'sent to monAI analysis':'unverified'} ${s.name} for CNTS`);
         toast(k==='verified'?'Source verified':'Status updated',`${s.name} · visible to Rashmi and the desk`)}
       render()};return}
-  if(t.id==='confirmVerdict'){const c=COS.find(x=>x.t==='CNTS');c.verdict='confirmed';c.upd='you · '+nowStr();logIt(`confirmed CNTS verdict: ${{beat:'Beat',inline:'In line',miss:'Miss'}[S.verdictPick]}`);S.vOpen=false;toast('Verdict confirmed','Contoso Pharma added to the 08:30 review');render();return}
+  if(t.id==='confirmVerdict'){const c=COS.find(x=>x.t==='CNTS');const pv=c.verdict,pu=c.upd;c.verdict='confirmed';c.upd='you · '+nowStr();logIt(`confirmed CNTS verdict: ${{beat:'Beat',inline:'In line',miss:'Miss'}[S.verdictPick]}`);S.vOpen=false;
+    toast('Verdict confirmed','Contoso Pharma added to the 08:30 review','ok',()=>{c.verdict=pv;c.upd=pu;logIt('reopened CNTS verdict');render()});render();return}
   if(t.id==='coPick'){const pr=mine().filter(c=>c.prio);const i=pr.findIndex(c=>c.t===S.co);const nx=pr[(i+1)%pr.length];
     toast(`Next priority: ${nx.n}`,'Prototype scope: sources are mocked for Contoso Pharma only.','info');return}
   if(t.id==='roleSwitch'){e.stopPropagation();const m=openMenu(t,[{k:'analyst',l:'Samay · Analyst'},{k:'lead',l:'Rashmi · Lead'}]);
@@ -1421,7 +1448,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.ask){ask(t.dataset.ask);return}
   if(t.id==='drawerClose'||t.id==='scrim'){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.card-logo')){e.target.click();return}if(e.key==='Escape')$('#notifPop').classList.add('hidden');if(e.key==='Escape'&&(S.vOpen||S.sumOpen)){S.vOpen=false;S.sumOpen=false;render();return}if(e.key==='Escape'){closeMenu();$('#drawer').classList.remove('open');$('#scrim').classList.remove('on')}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){const d=document.querySelector('.vdialog');if(d){const f=[...d.querySelectorAll('button:not([disabled]),textarea,input,[tabindex="0"]')];if(f.length){const a=document.activeElement,i=f.indexOf(a);
+    if(i===-1){e.preventDefault();f[0].focus();return}if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus();return}if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();return}}}}
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-open]')){e.target.click();return}
+  if(e.key==='Enter'&&e.target.matches('.card-logo')){e.target.click();return}if(e.key==='Escape')$('#notifPop').classList.add('hidden');if(e.key==='Escape'&&(S.vOpen||S.sumOpen)){S.vOpen=false;S.sumOpen=false;render();return}if(e.key==='Escape'){closeMenu();$('#drawer').classList.remove('open');$('#scrim').classList.remove('on')}});
 
 const NOTIFS=[
  ['video','Contoso Pharma call starts at 08:00','Reminder 15 min ahead. monAI will transcribe and flag guidance changes.','Join','07:45'],
@@ -1460,6 +1491,17 @@ document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest(
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.qchip'))e.target.click()});
 function showReminder(){const mins=Math.max(0,Math.ceil((S.secs-(5565-165))/60));$('#remIn').textContent=mins>0?mins+' min':'now';$('#reminder').classList.remove('hidden')}
 document.addEventListener('submit',e=>{if(e.target.id==='askForm'){e.preventDefault();const v=$('#askIn').value.trim();if(v){ask(v);$('#askIn').value=''}}});
+function paintSearch(){const q=$('#searchIn').value.trim().toLowerCase(),p=$('#searchPop');
+  if(!q){p.classList.add('hidden');$('#searchIn').setAttribute('aria-expanded','false');return}
+  const pool=S.role==='analyst'?mine():COS;const hits=pool.filter(c=>(c.n+' '+c.t).toLowerCase().includes(q));
+  p.innerHTML=hits.length?hits.map(c=>`<button role="option" data-open="${c.t}"><span class="body1s">${c.n}</span><span class="caption1 muted">${c.t}</span><span class="spacer"></span>${flagBadge(c.flag)}</button>`).join(''):`<div class="caption1 muted" style="padding:8px">No companies match “${q.replace(/[<>&"]/g,'')}”. Try a ticker like CNTS.</div>`;
+  p.classList.remove('hidden');$('#searchIn').setAttribute('aria-expanded','true')}
+document.addEventListener('input',e=>{if(e.target.id==='searchIn')paintSearch()});
+document.addEventListener('keydown',e=>{if(e.target.id!=='searchIn')return;
+  if(e.key==='Enter'){const b=$('#searchPop button');if(b){b.click()}}
+  if(e.key==='ArrowDown'){const b=$('#searchPop button');if(b){e.preventDefault();b.focus()}}
+  if(e.key==='Escape'){$('#searchIn').value='';paintSearch()}});
+document.addEventListener('click',e=>{if(e.target.closest('#searchPop [data-open]')){$('#searchIn').value='';paintSearch()}else if(!e.target.closest('.search'))$('#searchPop').classList.add('hidden')});
 /* countdown */
 function paintCountdown(){const h=Math.floor(S.secs/3600),m=Math.floor(S.secs%3600/60),s=S.secs%60;
   const open=S.secs===0;$('#countdown').classList.toggle('open',open);$('#cdLabel').textContent=open?'Market':'Market opens in';
@@ -1499,7 +1541,7 @@ function applyStage(n){
 }
 function paintScenario(){const b=$('#scn'),st=STAGES[S.stage];
   b.classList.toggle('hidden',!S.scnOpen);$('#scnPill').classList.toggle('hidden',S.scnOpen);document.body.classList.toggle('scn-on',S.scnOpen);
-  b.innerHTML=`<span class="scn-l">Scenario</span><div class="scn-steps" role="tablist" aria-label="Scenario stages">${STAGES.map((s,i)=>`<button role="tab" aria-selected="${i===S.stage}" class="scn-dot" data-stage="${i}" title="${s.t} · ${s.title}">${i}</button>`).join('')}</div>
+  b.innerHTML=`<span class="scn-l">Scenario</span><div class="scn-steps" role="tablist" aria-label="Scenario stages">${STAGES.map((s,i)=>`<button role="tab" aria-selected="${i===S.stage}" class="scn-dot" data-stage="${i}" title="${s.t} · ${s.title}" aria-label="Step ${i}: ${s.title}, ${s.t}">${i}</button>`).join('')}</div>
    <div class="col scn-txt"><span class="body1s">${st.t} · ${st.title}</span><span class="caption1">${st.body}</span></div>
    <button class="scn-btn ghost" data-stage="${S.stage-1}" ${S.stage===0?'disabled':''}>Back</button>
    ${S.stage<STAGES.length-1?`<button class="scn-btn" data-stage="${S.stage+1}">Next</button>`:`<button class="scn-btn" id="scnFinish">Finish</button>`}
