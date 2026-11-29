@@ -730,13 +730,16 @@ svg.ic.s24{width:24px;height:24px}
 .reminder{position:fixed;top:88px;right:24px;width:360px;z-index:55;background:var(--colorNeutralBackground1);border-radius:var(--borderRadiusLarge);box-shadow:var(--shadow28);padding:16px;animation:tin var(--durationNormal) var(--curveDecelerateMid)}
 .rem-ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e5f5f2;color:var(--aiTeal);flex:none}
 @media (prefers-reduced-motion:reduce){.reminder{animation:none}}
-.card-verdict{background:#E3A98F;border:1px solid #BF7556;box-shadow:none}
-.card-verdict .subtitle2{color:#3D1D10}
-.card-verdict .muted2{color:#3D1D10}
-.card-verdict .seg,.card-verdict .seg button{border-color:#BF7556}
-.card-verdict .seg button[aria-pressed="true"]{background:#8F4A2E;color:#fff}
-.verdict-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;padding:8px 20px 8px 24px;border:0;border-radius:var(--borderRadiusMedium);background:#D07F7D;color:#fff;font:inherit;font-size:var(--fontSizeBase600);font-weight:var(--fontWeightSemibold);line-height:1.2;cursor:pointer;text-align:left}
-.verdict-btn:hover{background:#C26F6D}.verdict-btn:active{background:#B5625F}
+.card-verdict{background:var(--brandLogo);border:1px solid var(--brandLogo);color:#fff}
+.card-verdict .subtitle2,.card-verdict .muted2,.card-verdict .caption1{color:#fff}
+.card-verdict .seg{border-color:#fff}.card-verdict .seg button{border-color:var(--brandLogo);color:#242424}
+.card-verdict .seg button[aria-pressed="true"]{background:#0F2E9E;color:#fff}
+.card-verdict #confirmVerdict{background:#fff;color:var(--brandLogo);border-color:#fff}
+.card-verdict #confirmVerdict:hover{background:#E8EEFE}
+.card-verdict #confirmVerdict:disabled{background:rgba(255,255,255,.35);color:rgba(255,255,255,.85)}
+.card-verdict .btn.subtle:hover{background:rgba(255,255,255,.14)}
+.verdict-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;padding:8px 20px 8px 24px;border:0;border-radius:var(--borderRadiusMedium);background:var(--brandLogo);color:#fff;font:inherit;font-size:var(--fontSizeBase600);font-weight:var(--fontWeightSemibold);line-height:1.2;cursor:pointer;text-align:left}
+.verdict-btn:hover{background:#1A49DB}.verdict-btn:active{background:#163FC0}
 .verdict-btn .vsub{font-size:var(--fontSizeBase200);font-weight:var(--fontWeightRegular);line-height:16px;opacity:.95}
 .vscrim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .vdialog{position:fixed;z-index:71;top:50%;left:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 32px));padding:20px 24px 24px;box-shadow:var(--shadow64);animation:vin var(--durationNormal) var(--curveDecelerateMid)}
@@ -1170,7 +1173,7 @@ function vCompare(list,lead){
 }
 
 function verdictDialog(c,can,vc){return S.vOpen?`<div class="vscrim" data-vclose></div>
-    <div class="vdialog card card-verdict" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="card-h"><span class="subtitle2" id="vTitle" style="font-size:var(--fontSizeBase500)">Your verdict · Contoso Pharma</span><span class="spacer"></span><button class="btn subtle icon" data-vclose aria-label="Close" style="color:#3D1D10">${ic('dismiss')}</button></div>
+    <div class="vdialog card card-verdict" role="dialog" aria-modal="true" aria-labelledby="vTitle"><div class="card-h"><span class="subtitle2" id="vTitle" style="font-size:var(--fontSizeBase500)">Your verdict · Contoso Pharma</span><span class="spacer"></span><button class="btn subtle icon" data-vclose aria-label="Close" style="color:#fff">${ic('dismiss')}</button></div>
      <div class="seg" role="group" aria-label="Verdict">${['beat','inline','miss'].map(k=>`<button aria-pressed="${S.verdictPick===k}" data-vpick="${k}">${{beat:'Beat',inline:'In line',miss:'Miss'}[k]}</button>`).join('')}</div>
      <label class="col caption1" style="margin-top:12px;gap:4px"><span class="muted2">Note for the 08:30 review</span>
       <textarea rows="3" style="font:inherit;padding:8px;border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);resize:vertical">Underlying beat; headline inflated by licensing gain. Watch FY guide on the call.</textarea></label>
