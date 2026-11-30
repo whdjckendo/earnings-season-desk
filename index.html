@@ -821,6 +821,9 @@ h1.subtitle2,h2.subtitle2,h2{margin:0;font-size:var(--fontSizeBase400);line-heig
   .kv,.row{flex-wrap:wrap}
 }
 @media (max-width:1000px) and (prefers-reduced-motion:reduce){.nav{transition:none}}
+.a11y-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:var(--lineHeightBase300)}
+.a11y-table td{white-space:normal;vertical-align:top;padding-top:10px;padding-bottom:10px;height:auto}
+.a11y-table td:nth-child(6){min-width:260px}.a11y-table td:nth-child(2){min-width:200px}
 .chart-lbl{font-size:11px;fill:var(--colorNeutralForeground3);font-family:var(--fontFamilyBase)}
 .hidden{display:none!important}
 .row{display:flex;align-items:center;gap:8px}
@@ -922,7 +925,7 @@ h1.subtitle2,h2.subtitle2,h2{margin:0;font-size:var(--fontSizeBase400);line-heig
     <div class="nav-foot">
       <span class="avatar" id="meAv" aria-hidden="true">SA</span>
       <div class="col" style="flex:1"><span class="body1s" id="meName">Samay</span><span class="caption1 muted" id="meRole">Analyst</span></div>
-      <button class="btn subtle icon" aria-label="Settings" data-na><svg class="ic"><use href="#i-settings"/></svg></button>
+      <button class="btn subtle icon" id="settingsBtn" aria-label="Settings" data-nav="settings"><svg class="ic"><use href="#i-settings"/></svg></button>
     </div>
   </nav>
 
@@ -1087,7 +1090,7 @@ function renderNav(){
   $('#roleAv').className='avatar sm '+PEOPLE[me].c;$('#roleAv').textContent=PEOPLE[me].i;
   $('#roleName').textContent=PEOPLE[me].n+' · '+PEOPLE[me].r;
   $('#meAv').className='avatar '+PEOPLE[me].c;$('#meAv').innerHTML=PEOPLE[me].i+presence('available');
-  $('#meName').textContent=PEOPLE[me].n;$('#meRole').textContent=PEOPLE[me].r;
+  $('#meName').textContent=PEOPLE[me].n;const sb=$('#settingsBtn');if(S.view==='settings')sb.setAttribute('aria-current','page');else sb.removeAttribute('aria-current');$('#meRole').textContent=PEOPLE[me].r;
 }
 function crumb(){const g=$('#greet');g.textContent='Good morning, '+(S.role==='analyst'?'Samay':'Rashmi')+'.';g.classList.toggle('hidden',!(S.view==='home'||S.view==='lead'))}
 
@@ -1321,6 +1324,66 @@ function vNotes(){
    </div>
   </div>`;
 }
+const A11Y=[
+ ['Calendar days couldn’t be reached with a keyboard','2.1.1 Keyboard','A','Critical','Each day is now a button, read out in full, e.g. “Tuesday 28 April, today, 5 events”.'],
+ ['Messages weren’t announced to screen readers','4.1.3 Status messages','AA','High','Messages sit in a live region. Undo messages stay until dismissed; others pause on hover or focus.'],
+ ['Spoken names didn’t match what’s on screen','2.5.3 Label in name','A','High','Company names are real buttons; Allocate reads “Samay, change who covers Northwind Systems”.'],
+ ['No usable layout when zoomed in','1.4.10 Reflow','AA','High','Below 1,000px the menu moves to ☰ and cards stack. No sideways scrolling at 400% zoom (320px).'],
+ ['Search box showed no focus','2.4.7 Focus visible','AA','High','The whole search box gets a clear focus ring.'],
+ ['Menus didn’t follow the keyboard pattern','2.4.3 Focus order · 4.1.2','A','High','Arrow keys, Home and End move through options; Esc returns focus to the button that opened it.'],
+ ['No way to skip the menu','2.4.1 Bypass blocks','A','Moderate','“Skip to main content” is the first stop on Tab.'],
+ ['Missing headings','1.3.1 Info and relationships','A','Moderate','Home has a main heading and every card title is a heading.'],
+ ['Tabs looked like tabs but didn’t act like them','4.1.2 Name, role, value','A','Moderate','Arrow keys move between tabs, and each tab is linked to the table it controls.'],
+ ['Undo disappeared after 8 seconds','2.2.1 Timing adjustable','A','Moderate','Undo messages now stay until you dismiss them.'],
+ ['Some links were smaller than 24px','2.5.8 Target size','AA','Moderate','Breadcrumb and “Open source” links are at least 24px tall.'],
+ ['Avatar initials were read letter by letter','1.1.1 Non-text content','A','Low','Avatars have names, e.g. “Rashmi, available”.'],
+ ['Two table columns had empty headings','1.3.1 Info and relationships','A','Low','Hidden labels added: “Actions”, “Empty slot”.'],
+];
+function vSettings(){
+  crumb();
+  const sev={Critical:'b-miss',High:'b-surprise',Moderate:'b-inline',Low:'b-pending'};
+  const counts=['Critical','High','Moderate','Low'].map(s=>[s,A11Y.filter(r=>r[3]===s).length]);
+  return `<div class="page-h"><div class="col"><h1 class="title3">Settings</h1></div></div>
+  <div class="tablist" role="tablist" aria-label="Settings sections" style="margin-bottom:16px"><button class="tab" role="tab" aria-selected="true" id="tab-a11y" aria-controls="a11yPanel">Accessibility</button></div>
+  <section id="a11yPanel" role="tabpanel" aria-labelledby="tab-a11y" class="col" style="gap:16px">
+   <div class="card">
+    <div class="card-h"><h2 class="subtitle2">Accessibility report</h2><span class="badge b-beat">${ic('f-checkmark_circle')}Meets WCAG 2.2 AA in testing</span><span class="spacer"></span><span class="caption1 muted">Self-audit · 29 Nov 2026</span></div>
+    <p class="muted2" style="margin:0 0 16px;max-width:760px">The desk was audited against WCAG 2.2 level AA, the standard most accessibility laws point to. Every issue found has been fixed and re-tested. This is a self-audit of a prototype, not a formal certification.</p>
+    <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+     ${[['0','axe violations','across 11 screens and pop-ups'],['13','issues fixed','6 high or critical'],['320px','reflow','no sideways scroll at 400% zoom'],['100%','keyboard','every control works without a mouse']].map(([v,l,s])=>`<div class="kpi" style="background:var(--colorNeutralBackground3);border-radius:var(--borderRadiusMedium);padding:12px 14px"><span class="title3 num">${v}</span><span class="body1s">${l}</span><span class="caption1 muted">${s}</span></div>`).join('')}
+    </div>
+   </div>
+   <div class="card" style="padding:0 0 4px">
+    <div class="card-h" style="padding:16px 16px 0;margin:0 0 8px"><h2 class="subtitle2">Findings and fixes</h2><span class="spacer"></span>
+     <span class="row caption1" style="gap:8px">${counts.map(([s,n])=>`<span class="badge ${sev[s]}">${s} ${n}</span>`).join('')}</span></div>
+    <div style="padding:0 4px;overflow-x:auto"><table class="dg a11y-table">
+     <caption class="sr-only">Accessibility findings, their WCAG criterion, severity before fixing, the fix and its status</caption>
+     <thead><tr><th>#</th><th>Finding</th><th>WCAG criterion</th><th>Level</th><th>Severity</th><th>Fix</th><th>Status</th></tr></thead>
+     <tbody>${A11Y.map((r,i)=>`<tr><td class="num muted">${i+1}</td><td class="body1s">${r[0]}</td><td class="caption1">${r[1]}</td><td>${r[2]}</td><td><span class="badge ${sev[r[3]]}">${r[3]}</span></td><td class="caption1 muted2">${r[4]}</td><td><span class="st ok">${ic('f-checkmark_circle')}Fixed</span></td></tr>`).join('')}</tbody>
+    </table></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card"><div class="card-h"><h2 class="subtitle2">What already passed</h2></div>
+     <ul class="a11y-list">
+      <li><b>Contrast:</b> all text meets 4.5:1, including white on the logo blue (about 6:1).</li>
+      <li><b>Not colour alone:</b> every status pairs colour with an icon or a word.</li>
+      <li><b>Pop-ups:</b> focus stays inside, Esc closes them and focus returns where you were.</li>
+      <li><b>Dragging:</b> Compare also works by clicking a quarter (2.5.7).</li>
+      <li><b>Motion:</b> animations switch off when “reduce motion” is set.</li>
+      <li><b>Text spacing:</b> nothing clips when spacing is increased.</li>
+     </ul></div>
+    <div class="card"><div class="card-h"><h2 class="subtitle2">How it was tested</h2></div>
+     <ol class="a11y-list">
+      <li>Automated axe-core scan of 11 screens and pop-ups (WCAG 2.0–2.2 A/AA rules).</li>
+      <li>Keyboard-only walkthrough of every flow: Tab, arrows, Enter, Esc.</li>
+      <li>Screen-reader structure: landmarks, headings, names and announcements.</li>
+      <li>Zoom and reflow at 200% (720px) and 400% (320px).</li>
+      <li>Increased text spacing, target size and reduced-motion checks.</li>
+     </ol>
+     <p class="caption1 muted" style="margin:8px 0 0">Not yet done: testing with real screen-reader users and voice-control users.</p></div>
+   </div>
+  </section>`;
+}
 function vCal(){
   crumb(['Calendar','April 2026']);
   // April 2026: 1 Apr = Wednesday. Monday-first grid from 30 Mar.
@@ -1412,7 +1475,7 @@ function vLead(){
 /* ================= RENDER ================= */
 function render(){
   renderNav();
-  const v={notes:vNotes,home:vHome,dash:vDash,sources:vSources,cal:vCal,lead:vLead}[S.view];
+  const v={settings:vSettings,notes:vNotes,home:vHome,dash:vDash,sources:vSources,cal:vCal,lead:vLead}[S.view];
   $('#view').innerHTML=v();
   tickClock();
   a11yPost();
@@ -1428,7 +1491,7 @@ function a11yPost(){
       if(sel){sel.id='tab-'+sel.dataset.metric;panel.setAttribute('aria-labelledby',sel.id)}tabs.forEach(t=>t.setAttribute('aria-controls','metricPanel'))}});
   if(refocusSel){const el=document.querySelector(refocusSel);el&&el.focus();refocusSel=null}
 }
-const VIEW2HASH={home:'home',dash:'coverage',sources:'sources',cal:'calendar',notes:'notes',lead:'desk'};
+const VIEW2HASH={settings:'settings',home:'home',dash:'coverage',sources:'sources',cal:'calendar',notes:'notes',lead:'desk'};
 window.addEventListener('hashchange',()=>{const v=Object.keys(VIEW2HASH).find(k=>'#'+VIEW2HASH[k]===location.hash);if(!v||v===S.view)return;
   if(v==='lead')S.role='lead';if(v==='home'||v==='sources')S.role='analyst';S.view=v;S.vOpen=false;S.sumOpen=false;render();$('#view').scrollTop=0});
 
